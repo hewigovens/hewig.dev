@@ -1,0 +1,21 @@
+---
+import { corePageAlternates, type Locale } from "@/i18n/utils";
+import { ui } from "@/i18n/ui";
+import { ProjectsByCategory } from "@/partials/ProjectsByCategory";
+import Base from "@/templates/Base.astro";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props as Props;
+const t = ui[locale].projects;
+---
+
+<Base
+  locale={locale}
+  alternates={corePageAlternates("/projects/")}
+  head={{ title: t.pageTitle, description: t.pageDescription }}
+>
+  <ProjectsByCategory locale={locale} />
+</Base>

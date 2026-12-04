@@ -3,37 +3,37 @@
 @tailwind utilities;
 
 /* ──────────────────────────────────────────────────────────────
-   Design tokens — jayjay.hewig.dev aesthetic, cyan accent.
-   Light is the default; [data-theme="dark"] is set before paint.
+   Design tokens — adapted from Dante Astro Theme.
+   Warm paper light mode by default; rich charcoal in dark mode.
    ────────────────────────────────────────────────────────────── */
 :root {
-  --bg: #fbfcfe;
-  --panel: #ffffff;
-  --panel-2: #f5f8fc;
-  --ink: #0b1020;
-  --muted: #566381;
-  --line: #e3eaf5;
-  --accent: #0e7490;        /* cyan-700 — readable text/links on light */
-  --accent-bright: #0891b2; /* cyan-600 — hovers / large text */
-  --on-accent: #ffffff;     /* white text on the light-mode button */
-  --green: #16a34a;
+  --bg: #f2f1ec;
+  --panel: #f7f6f2;
+  --panel-2: #eae9e1;
+  --ink: #171717;
+  --muted: #525252;
+  --line: #d6d3cb;
+  --accent: #171717;
+  --accent-bright: #404040;
+  --on-accent: #f2f1ec;
+  --green: #15803d;
   --amber: #b45309;
-  --nav-bg: rgba(251, 252, 254, 0.72);
+  --nav-bg: rgba(242, 241, 236, 0.9);
 }
 
 [data-theme="dark"] {
-  --bg: #080b14;
-  --panel: #0e1424;
-  --panel-2: #0b1120;
-  --ink: #eaf0fb;
-  --muted: #8595b8;
-  --line: #1b2540;
-  --accent: #22d3ee;        /* cyan-400 — bright on dark */
-  --accent-bright: #67e8f9;
-  --on-accent: #051022;     /* dark text on the bright button */
+  --bg: #171717;
+  --panel: #1f1f1f;
+  --panel-2: #242424;
+  --ink: #f2f1ec;
+  --muted: #a8a29e;
+  --line: #333330;
+  --accent: #f2f1ec;
+  --accent-bright: #d6d3cb;
+  --on-accent: #171717;
   --green: #4ade80;
   --amber: #fbbf24;
-  --nav-bg: rgba(8, 11, 20, 0.68);
+  --nav-bg: rgba(23, 23, 23, 0.9);
 }
 
 @layer base {
@@ -45,74 +45,144 @@
   body {
     background-color: var(--bg);
     color: var(--ink);
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    line-height: 1.6;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.65;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: color-mix(in srgb, var(--accent) 28%, transparent);
+    background: color-mix(in srgb, var(--ink) 16%, transparent);
   }
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 1.5px solid var(--ink);
     outline-offset: 2px;
   }
 }
 
 @layer components {
-  /* Mono code-comment label, e.g. "// recent work"; lowercase by convention. */
   .eyebrow {
-    font-family: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
-    font-size: 0.75rem;
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: 0.9375rem;
     color: var(--muted);
   }
 
-  /* Surface card. */
   .panel {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 0.875rem;
+    background: transparent;
+    border: 1px dashed var(--ink);
   }
 
-  /* App icon tile. White in both themes: most icons are drawn for a light field,
-     and the percentage radius keeps the same shape at every size. */
   .icon-tile {
     background: #ffffff;
     border-radius: 22%;
     box-shadow: 0 0 0 1px var(--line);
   }
 
-  /* Buttons. */
+  /* Exact Dante Button.astro pill style */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    font-weight: 600;
-    font-size: 0.9375rem;
-    line-height: 1.2;
-    border-radius: 0.625rem;
-    padding: 0.55rem 1.05rem;
+    padding: 0.5rem 1.5rem;
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.25;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--ink);
+    border-radius: 9999px;
     text-decoration: none;
-    transition: transform 0.12s ease, filter 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
   }
-  .btn:active {
-    transform: translateY(1px);
+  .btn:hover {
+    background: var(--panel-2);
   }
   .btn-primary {
-    background: var(--accent);
+    background: var(--ink);
     color: var(--on-accent);
   }
   .btn-primary:hover {
-    filter: brightness(1.05);
+    background: var(--ink);
+    opacity: 0.88;
   }
   .btn-outline {
-    border: 1px solid var(--line);
+    background: transparent;
     color: var(--ink);
   }
-  .btn-outline:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+}
+
+/* Exact Dante prose typography rules */
+.prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-lead: var(--ink);
+  --tw-prose-links: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--ink);
+  --tw-prose-bullets: var(--ink);
+  --tw-prose-hr: var(--ink);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--ink);
+  --tw-prose-captions: var(--ink);
+  --tw-prose-kbd: var(--ink);
+  --tw-prose-code: var(--ink);
+  --tw-prose-th-borders: var(--ink);
+  --tw-prose-td-borders: var(--ink);
+}
+
+.prose a {
+  text-decoration: underline;
+  font-weight: 400;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-style: dashed;
+}
+
+.prose a:hover {
+  text-decoration-style: solid;
+}
+
+.prose :where(h1, h2, h3, h4, h5, h6) {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 500;
+}
+
+.prose :where(code, strong) {
+  font-weight: 500;
+}
+
+.prose blockquote {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  border: none;
+  padding-left: 0;
+  font-size: 1.375em;
+  line-height: 1.375;
+}
+
+@media (min-width: 640px) {
+  .prose blockquote {
+    font-size: 1.55em;
   }
+}
+
+/* Wide comparison tables scroll inside the column instead of the whole page. */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* CJK fonts have no italic; stop browsers from slanting Chinese and Japanese
+   glyphs in italic buttons, eyebrows, and emphasis. Latin text keeps real
+   Newsreader italics. */
+:lang(zh),
+:lang(ja) {
+  font-synthesis-style: none;
 }

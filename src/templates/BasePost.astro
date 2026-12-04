@@ -1,10 +1,18 @@
 ---
 import type { IFrontmatter } from "@/components";
-
+import { BlogCard } from "@/components";
+import { LOCALE_META, localizedPath } from "@/i18n/utils";
+import { ui } from "@/i18n/ui";
 import { BlogPost } from "@/partials/BlogPost";
-
+import { SubscribeForm } from "@/partials/SubscribeForm";
 import Base from "@/templates/Base.astro";
 import { AppConfig } from "@/utils/AppConfig";
+import {
+  getPostsForLocale,
+  getPostTranslationKey,
+  getPostTranslations,
+  loadAllPosts,
+} from "@/utils/Posts";
 import { PERSON_ID, abs, breadcrumbNode } from "@/utils/seo";
 
 export interface Props {
@@ -12,30 +20,56 @@ export interface Props {
 }
 
 const { content } = Astro.props as Props;
+const { locale, alternates, translations } = getPostTranslations(
+  Astro.url.pathname,
+  content
+);
+const t = ui[locale];
 const title = `${content.title} - ${AppConfig.site_name}`;
 const isDraft = content.draft === true;
 const publishedTime = new Date(content.pubDate).toISOString();
+const modifiedTime = content.updatedDate
+  ? new Date(content.updatedDate).toISOString()
+  : undefined;
+
+const localePosts = getPostsForLocale(loadAllPosts(), locale);
+const currentKey = getPostTranslationKey({
+  url: Astro.url.pathname,
+  frontmatter: content,
+});
+const currentIndex = localePosts.findIndex(
+  (p) => getPostTranslationKey(p) === currentKey
+);
+const nextPost = currentIndex > 0 ? localePosts[currentIndex - 1] : null;
+const prevPost =
+  currentIndex >= 0 && currentIndex + 1 < localePosts.length
+    ? localePosts[currentIndex + 1]
+    : null;
+const canonicalUrl = abs(Astro.url.pathname);
 
 const blogPosting = {
   "@type": "BlogPosting",
   headline: content.title,
   description: content.description,
   datePublished: publishedTime,
+  ...(modifiedTime ? { dateModified: modifiedTime } : {}),
   image: abs(content.imgSrc),
-  mainEntityOfPage: abs(Astro.url.pathname),
+  mainEntityOfPage: canonicalUrl,
   author: { "@id": PERSON_ID },
   publisher: { "@id": PERSON_ID },
-  inLanguage: "en",
+  inLanguage: LOCALE_META[locale].htmlLang,
 };
 
 const breadcrumb = breadcrumbNode([
-  { name: "Home", path: "/" },
-  { name: "Blog", path: "/posts/" },
+  { name: t.blog.breadcrumbHome, path: localizedPath("/", locale) },
+  { name: t.blog.breadcrumbBlog, path: localizedPath("/posts/", locale) },
   { name: content.title, path: Astro.url.pathname },
 ]);
 ---
 
 <Base
+  locale={locale}
+  alternates={alternates}
   head={{
     title,
     description: content.description,
@@ -47,7 +81,54 @@ const breadcrumb = breadcrumbNode([
     jsonLd: isDraft ? undefined : [blogPosting, breadcrumb],
   }}
 >
-  <BlogPost frontmatter={content}>
+  <BlogPost frontmatter={content} locale={locale} translations={translations}>
     <slot></slot>
   </BlogPost>
+
+  <div class="-mt-8 mb-16 flex items-center justify-end sm:-mt-12 sm:mb-24">
+    <button
+      type="button"
+      class="btn btn-outline copy-url-button"
+      data-url={canonicalUrl}
+      data-label={t.blog.share}
+      data-copied={t.blog.copied}
+      aria-label={t.blog.share}
+    >
+      {t.blog.share}
+    </button>
+  </div>
+
+  {(nextPost || prevPost) && (
+    <section class="my-16 sm:my-24">
+      <h2 class="mb-12 font-serif text-xl italic text-ink sm:mb-16 sm:text-2xl">
+        {t.blog.readNext}
+      </h2>
+      <div class="flex flex-col space-y-10 sm:space-y-12">
+        {nextPost && <BlogCard instance={nextPost} locale={locale} />}
+        {prevPost && <BlogCard instance={prevPost} locale={locale} />}
+      </div>
+    </section>
+  )}
+
+  <SubscribeForm locale={locale} />
+
+  <script is:inline>
+    (function () {
+      document.querySelectorAll('.copy-url-button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var url = btn.getAttribute('data-url') || window.location.href;
+          var label = btn.getAttribute('data-label') || 'Share';
+          var copied = btn.getAttribute('data-copied') || 'Copied';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+              btn.textContent = copied;
+              setTimeout(function () {
+                btn.textContent = label;
+              }, 2500);
+            });
+          }
+        });
+      });
+    })();
+  </script>
 </Base>

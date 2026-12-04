@@ -1,0 +1,278 @@
+---
+import { Section } from "@/components";
+import { corePageAlternates, LOCALE_META, localizedPath } from "@/i18n/utils";
+import Base from "@/templates/Base.astro";
+import { AppConfig } from "@/utils/AppConfig";
+import { PERSON_ID, abs } from "@/utils/seo";
+
+/** Consulting is offered in English and Japanese only. */
+export type ConsultingLocale = "en" | "ja";
+
+export interface Props {
+  locale: ConsultingLocale;
+}
+
+const { locale } = Astro.props as Props;
+
+type ServiceGroup = { title: string; items: string[] };
+
+type ConsultingContent = {
+  title: string;
+  description: string;
+  heading: string;
+  subheading: string;
+  overviewTitle: string;
+  overview: string;
+  servicesTitle: string;
+  services: ServiceGroup[];
+  engagementTitle: string;
+  engagement: string;
+  deliverablesTitle: string;
+  deliverables: string[];
+  contractsTitle: string;
+  contracts: string[];
+  clientsTitle: string;
+  clients: string;
+  contactTitle: string;
+  contact: string;
+  emailCta: string;
+  /** Business card link; the card itself is Japanese-only. */
+  cardCta: string;
+  serviceName: string;
+  serviceTypes: string[];
+};
+
+const contentByLocale: Record<ConsultingLocale, ConsultingContent> = {
+  en: {
+    title: "Technical Consulting | Tao Xu",
+    description:
+      "Technical consulting focused on blockchain and crypto: system architecture, wallet and smart contract development, and security reviews.",
+    heading: "Technical consulting",
+    subheading: "Blockchain and crypto technical consulting",
+    overviewTitle: "Overview",
+    overview:
+      "I provide technical consulting focused on blockchain and related technologies: analyzing business requirements, planning the right technical stack, and supporting system design and implementation.",
+    servicesTitle: "Services",
+    services: [
+      {
+        title: "Technology research and evaluation",
+        items: [
+          "Blockchain technology evaluation",
+          "Crypto wallet solutions",
+          "Smart contract platforms",
+          "API integration strategy",
+        ],
+      },
+      {
+        title: "System architecture",
+        items: [
+          "System architecture design",
+          "Technology selection and evaluation",
+          "Security policy",
+          "Scalability planning",
+        ],
+      },
+      {
+        title: "Development and implementation",
+        items: [
+          "Prototypes and proofs of concept",
+          "Wallet feature implementation",
+          "Smart contract development",
+          "Backend API development",
+        ],
+      },
+      {
+        title: "Performance and security",
+        items: [
+          "Performance optimization",
+          "Key management solutions",
+          "Signing implementation",
+          "Authentication and access control",
+        ],
+      },
+      {
+        title: "Documentation and adoption",
+        items: [
+          "Technical documentation",
+          "Specifications",
+          "Rollout and operations support",
+          "Technical training",
+        ],
+      },
+    ],
+    engagementTitle: "How we work",
+    engagement: "Work is delivered mainly online under a service agreement.",
+    deliverablesTitle: "Example deliverables",
+    deliverables: ["Technical reports", "Design documents", "Source code", "Operations runbooks"],
+    contractsTitle: "Contract types",
+    contracts: ["Monthly retainer", "Time and materials", "Fixed-price project"],
+    clientsTitle: "Who I work with",
+    clients: "Companies, startups, and development teams in Japan and abroad.",
+    contactTitle: "Get in touch",
+    contact: "For project inquiries or questions about these services, send me an email.",
+    emailCta: "Email me",
+    cardCta: "Business card (Japanese)",
+    serviceName: "Technical Consulting",
+    serviceTypes: [
+      "Blockchain technical consulting",
+      "Smart contract development",
+      "System architecture design",
+      "Security review",
+    ],
+  },
+  ja: {
+    title: "技術コンサルティングサービス | Tao Xu",
+    description:
+      "ブロックチェーン技術および暗号資産関連分野を中心とした技術コンサルティングサービス。システムアーキテクチャ、スマートコントラクト、セキュリティを専門としています。",
+    heading: "技術コンサルティング",
+    subheading: "ブロックチェーン・暗号資産技術コンサルティング",
+    overviewTitle: "事業概要",
+    overview:
+      "当事業は、ブロックチェーン技術および関連分野を中心とした技術コンサルティングを行います。業務要件の分析、最適な技術構成の立案、システム設計・実装支援を提供します。",
+    servicesTitle: "具体的業務内容",
+    services: [
+      {
+        title: "新技術の調査・評価",
+        items: [
+          "ブロックチェーン技術の評価",
+          "暗号資産ウォレットソリューション",
+          "スマートコントラクトプラットフォーム",
+          "API連携戦略",
+        ],
+      },
+      {
+        title: "システムアーキテクチャ設計",
+        items: [
+          "システムアーキテクチャ設計",
+          "技術選定・評価",
+          "セキュリティ方針の策定",
+          "スケーラビリティ計画",
+        ],
+      },
+      {
+        title: "システム開発・実装",
+        items: [
+          "プロトタイプ／PoCの開発",
+          "ウォレット機能の実装",
+          "スマートコントラクト開発",
+          "バックエンドAPI開発",
+        ],
+      },
+      {
+        title: "性能最適化およびセキュリティ検討",
+        items: ["性能最適化", "鍵管理ソリューション", "署名機能の実装", "認証・アクセス制御"],
+      },
+      {
+        title: "技術文書作成・導入支援",
+        items: ["技術文書の作成", "仕様書の作成", "導入・運用支援", "技術研修"],
+      },
+    ],
+    engagementTitle: "取引形態",
+    engagement: "業務委託契約に基づき、主としてオンラインで役務提供します。",
+    deliverablesTitle: "納品物の例",
+    deliverables: ["技術報告書", "設計書", "ソースコード", "運用手順書"],
+    contractsTitle: "契約形態",
+    contracts: ["月額顧問", "準委任（タイムチャージ）", "請負（固定価格）"],
+    clientsTitle: "取引先の想定",
+    clients: "国内外の企業・スタートアップ・開発チーム等。",
+    contactTitle: "お問い合わせ",
+    contact: "プロジェクトのご相談やサービスについてのお問い合わせはこちらから",
+    emailCta: "メールで問い合わせる",
+    cardCta: "名刺を見る",
+    serviceName: "技術コンサルティングサービス",
+    serviceTypes: [
+      "ブロックチェーン技術コンサルティング",
+      "スマートコントラクト開発",
+      "システムアーキテクチャ設計",
+      "セキュリティレビュー",
+    ],
+  },
+};
+
+const c = contentByLocale[locale];
+const path = localizedPath("/consulting/", locale);
+
+const professionalService = {
+  "@type": "ProfessionalService",
+  name: c.serviceName,
+  description: c.description,
+  url: abs(path),
+  inLanguage: LOCALE_META[locale].htmlLang,
+  areaServed: "JP",
+  serviceType: c.serviceTypes,
+  provider: { "@id": PERSON_ID },
+  availableChannel: {
+    "@type": "ServiceChannel",
+    serviceUrl: `mailto:${AppConfig.social.email}`,
+  },
+};
+---
+
+<Base
+  locale={locale}
+  alternates={corePageAlternates("/consulting/")}
+  head={{ title: c.title, description: c.description, jsonLd: professionalService }}
+>
+  <Section>
+    <header class="mb-12">
+      <h1 class="font-serif text-3xl font-medium leading-tight text-ink sm:text-5xl sm:leading-tight">
+        {c.heading}
+      </h1>
+      <p class="mt-3 text-base text-muted">{c.subheading}</p>
+    </header>
+
+    <div class="space-y-12">
+      <section>
+        <h2 class="mb-3 font-serif text-2xl font-medium text-ink">{c.overviewTitle}</h2>
+        <p class="text-ink/90">{c.overview}</p>
+      </section>
+
+      <section>
+        <h2 class="mb-4 font-serif text-2xl font-medium text-ink">{c.servicesTitle}</h2>
+        <div class="grid gap-6 sm:grid-cols-2">
+          {c.services.map((group) => (
+            <div>
+              <h3 class="mb-2 font-medium text-ink">{group.title}</h3>
+              <ul class="list-inside list-disc space-y-1 text-muted">
+                {group.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 class="mb-3 font-serif text-2xl font-medium text-ink">{c.engagementTitle}</h2>
+        <p class="text-ink/90">{c.engagement}</p>
+        <div class="mt-4 grid gap-6 sm:grid-cols-2">
+          <div>
+            <h3 class="mb-2 font-medium text-ink">{c.deliverablesTitle}</h3>
+            <ul class="list-inside list-disc space-y-1 text-muted">
+              {c.deliverables.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3 class="mb-2 font-medium text-ink">{c.contractsTitle}</h3>
+            <ul class="list-inside list-disc space-y-1 text-muted">
+              {c.contracts.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="mb-3 font-serif text-2xl font-medium text-ink">{c.clientsTitle}</h2>
+        <p class="text-ink/90">{c.clients}</p>
+      </section>
+
+      <section class="panel p-6">
+        <h2 class="mb-3 font-serif text-2xl font-medium text-ink">{c.contactTitle}</h2>
+        <p class="mb-5 text-muted">{c.contact}</p>
+        <div class="flex flex-wrap gap-3">
+          <a href={`mailto:${AppConfig.social.email}`} class="btn btn-outline">{c.emailCta}</a>
+          <a href="/meishi/" class="btn btn-outline" hreflang="ja">{c.cardCta}</a>
+        </div>
+      </section>
+    </div>
+  </Section>
+</Base>

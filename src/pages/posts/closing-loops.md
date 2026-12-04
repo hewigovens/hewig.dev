@@ -3,6 +3,8 @@ layout: '@/templates/BasePost.astro'
 title: 'Closing Loops'
 description: 'Three old apps, a decade apart — and what rewriting them taught me about indie dev in the AI coding era.'
 pubDate: 2026-04-22T00:00:00Z
+updatedDate: 2026-12-07T00:00:00Z
+updateNote: 'Added a follow-up on revisiting hw-core a few months later with Opus 5.5 and Codex Astra.'
 imgSrc: '/assets/images/closing-loops.webp'
 imgAlt: 'Glowing concentric rings'
 draft: false
@@ -52,9 +54,9 @@ The motivation is different now, but the method survives. Agents can write plaus
 
 So my default flipped. Instead of writing everything by hand out of principle, I pick *one thing I actually want to learn* and build that from scratch. The rest — the parts I already know — I am happy to let the agent do.
 
-The more ambitious version of that right now is [hw-core](https://github.com/hewigovens/hw-core). That is the project where I am most deliberately using "build it yourself so it actually lives in your head" as the rule, not the exception.
+The more ambitious version of that right now is [hw-core](https://github.com/hewigovens/hw-core), the project where I most deliberately use "build it yourself so it actually lives in your head" as the rule. Even there, the line keeps moving. When I first implemented Trezor support, I was still working with models, just earlier ones, and debugging was a real struggle. When I revisited it a few months later, Opus 5.5 and Codex Astra were already so capable that in one afternoon they migrated hw-core from my hand-rolled Rust THP (Trezor Host Protocol) stack to Trezor's own Rust implementation, which did not exist when I started, and cleaned up the code. Another afternoon added Ledger support.
 
-[Jayjay](https://github.com/hewigovens/jayjay) is another version of the same instinct — a native macOS GUI for [Jujutsu](https://github.com/jj-vcs/jj), written in Rust and SwiftUI. Rust and SwiftUI I already love — I wrote [a whole post](/posts/native-obsession/) about why that is the native combination. What was new to me was jj itself. So building Jayjay from scratch turned out to be the most direct way to actually learn the tool.
+[JayJay](https://github.com/hewigovens/jayjay) is another version of the same instinct — a native macOS GUI for [Jujutsu](https://github.com/jj-vcs/jj), written in Rust and SwiftUI. Rust and SwiftUI I already love — I wrote [a whole post](/posts/native-obsession/) about why that is the native combination. What was new to me was jj itself. So building JayJay from scratch turned out to be the most direct way to actually learn the tool.
 
 Rewriting the old stuff was about closing loops. Building the new thing is about opening them.
 

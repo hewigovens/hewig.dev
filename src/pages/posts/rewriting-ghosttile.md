@@ -34,7 +34,7 @@ So the project faded.
 
 What changed recently was not that macOS got easier. It did not.
 
-What changed was that models like Claude Opus 4 and GPT 5 became capable enough that revisiting a project like this started to feel realistic again. Not effortless, not magical, but realistic.
+What changed was that models like Claude Opus 4 and GPT-5 became capable enough that revisiting a project like this started to feel realistic again. Not effortless, not magical, but realistic.
 
 That gave me a reason to try.
 

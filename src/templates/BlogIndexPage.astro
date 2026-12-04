@@ -1,0 +1,42 @@
+---
+import type { FrontmatterPage } from "@/components";
+import {
+  BlogGallery,
+  NewerOlderPagination,
+  PaginationHeader,
+  Section,
+} from "@/components";
+import { corePageAlternates, type Locale } from "@/i18n/utils";
+import { ui } from "@/i18n/ui";
+import { SubscribeForm } from "@/partials/SubscribeForm";
+import Base from "@/templates/Base.astro";
+
+export interface Props {
+  page: FrontmatterPage;
+  locale: Locale;
+}
+
+const { page, locale } = Astro.props as Props;
+const t = ui[locale].blog;
+const title = t.pageTitle(page.currentPage);
+const description = t.pageDescription;
+const alternates = page.currentPage === 1 ? corePageAlternates("/posts/") : undefined;
+---
+
+<Base locale={locale} alternates={alternates} head={{ title, description }}>
+  <Section>
+    <div class="mb-12 sm:mb-16">
+      <PaginationHeader title={t.heading} description={t.subheading} />
+    </div>
+
+    <BlogGallery postList={page.data} locale={locale} />
+
+    {(page.url.prev || page.url.next) && (
+      <div class="mt-12 sm:mt-16">
+        <NewerOlderPagination page={page} locale={locale} />
+      </div>
+    )}
+  </Section>
+
+  <SubscribeForm locale={locale} />
+</Base>

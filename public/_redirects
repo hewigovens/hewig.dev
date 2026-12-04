@@ -14,3 +14,6 @@
 # Blog fits on one page now; page 2 no longer exists.
 /posts/2 /posts/ 301
 /posts/2/ /posts/ 301
+# /about was folded into the home page hero in the 2026-12 redesign.
+/about / 301
+/about/ / 301

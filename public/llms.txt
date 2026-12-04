@@ -5,10 +5,9 @@
 ## Key links
 
 - [Home](https://hewig.dev/)
-- [About Tao Xu](https://hewig.dev/about/)
 - [All projects](https://hewig.dev/projects/)
 - [Blog — Tao's Devlog](https://hewig.dev/posts/)
-- [Consulting (日本語)](https://hewig.dev/consulting/)
+- [Consulting](https://hewig.dev/consulting/) ([日本語](https://hewig.dev/ja/consulting/))
 - [RSS feed](https://hewig.dev/rss.xml)
 - [GitHub](https://github.com/hewigovens)
 

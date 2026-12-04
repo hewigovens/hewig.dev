@@ -1,27 +1,15 @@
 ---
-import type { FrontmatterPage, IFrontmatter, MarkdownInstance } from "@/components";
-import {
-  BlogGallery,
-  NewerOlderPagination,
-  PaginationHeader,
-  Section,
-} from "@/components";
-
-import { SubscribeForm } from "@/partials/SubscribeForm";
-import Base from "@/templates/Base.astro";
-import { AppConfig } from "@/utils/AppConfig";
-import { publishedPosts, sortByDate } from "@/utils/Posts";
+import type { FrontmatterPage } from "@/components";
+import BlogIndexPage from "@/templates/BlogIndexPage.astro";
+import { getPostsForLocale, loadAllPosts } from "@/utils/Posts";
 
 type GetStaticPaths = {
   paginate: any;
-}; // Overrides `GetStaticPathsOptions` types from Astro
+};
 
 export async function getStaticPaths({ paginate }: GetStaticPaths) {
-  const allPosts = Object.values(import.meta.glob<MarkdownInstance<IFrontmatter>>("./*.md", { eager: true }));
-  const sortedPosts = sortByDate(publishedPosts(allPosts));
-
-  // Return a paginated collection of paths for all posts
-  return paginate(sortedPosts, { pageSize: 12 });
+  const posts = getPostsForLocale(loadAllPosts(), "en");
+  return paginate(posts, { pageSize: 12 });
 }
 
 interface Props {
@@ -29,27 +17,6 @@ interface Props {
 }
 
 const { page } = Astro.props as Props;
-
-const title = `${AppConfig.title} - Blog (${page.currentPage})`;
-const description =
-  "Blog posts by Tao Xu (hewig), a Tokyo-based software engineer: Rust and macOS development, crypto wallet infrastructure, AI coding agents, and life in Japan.";
 ---
 
-<Base head={{ title, description }}>
-  <Section>
-    <PaginationHeader
-      title="Blog posts"
-      description="A place to share my thoughts and experiences."
-    />
-  </Section>
-
-  <Section>
-    <BlogGallery postList={page.data} perColumn={2} />
-  </Section>
-
-  <Section>
-    <NewerOlderPagination page={page} />
-  </Section>
-
-  <SubscribeForm />
-</Base>
+<BlogIndexPage page={page} locale="en" />

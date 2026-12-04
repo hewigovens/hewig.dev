@@ -3,6 +3,8 @@ layout: '@/templates/BasePost.astro'
 title: 'Proof of Human Attention'
 description: 'How a GitHub Desktop patch became JayJay, a native jj client and review tools for working with agents, and why review is about attention, not lines.'
 pubDate: 2026-11-14T00:00:00Z
+updatedDate: 2026-12-07T00:00:00Z
+updateNote: 'Added why I stopped maintaining the GitHub Desktop fork, JayJay’s SSH support for remote repositories, and a sharper take on how I review now.'
 imgSrc: '/assets/images/proof-of-human-attention.webp'
 imgAlt: 'The JayJay blue jay looking at one unreviewed file in a list where two are already checked'
 draft: false
@@ -18,7 +20,7 @@ The patch worked. I used it every day and published builds of the fork. Then it 
 
 In June I sent [the work](https://github.com/desktop/desktop/pull/22382) upstream anyway: 1,123 lines, 21 files, three demo videos. A bot closed the pull request three days later because the issue it fixed had no `help wanted` label. I opened a narrower issue. A bot answered that one too: *we are not committing to implementing this feature at this time.*
 
-I do not blame the maintainers. A nine-year-old request is an answer in itself. I still carry the patch, and I have rebased it onto eleven upstream releases. But a second window was never the real problem.
+I do not blame the maintainers. A nine-year-old request is an answer in itself. I carried the patch through twelve upstream releases before finally deciding to stop maintaining the fork — the last straw was watching the macOS app bloat to nearly 1 GB after 145 Git symlinks got expanded into duplicate binaries (I filed [an issue](https://github.com/desktop/desktop/issues/23236) for it). Either way, a second window was never the real problem.
 
 ## jj, and no GUI that felt native
 
@@ -31,25 +33,25 @@ Back in March, when the fork was a few days old, I kept seeing [Jujutsu](https:/
 
 History that is meant to be rewritten is exactly what agents produce. I tried the GUIs that existed. None of them felt native on the Mac.
 
-A few years ago that would have been the end of it. I would have added a thumbs-up to somebody's issue and waited, the way 205 people are still waiting for a second window. But this is the era of on-demand software. If the tool you want does not exist, you can just build it, for yourself, this week. So nine days after that first message about GitHub Desktop, I made the first commit of JayJay.
+A few years ago that would have been the end of it. I would have added a thumbs-up to somebody's issue and waited, the way 205 people are still waiting for a second window. But this is the era of [Tailorware](/posts/tailorware/). If the tool you want does not exist, you can just build it, for yourself, this week. So nine days after that first message about GitHub Desktop, I made the first commit of JayJay.
 
 It is native because I am stubborn about that, and I have [written about why](/posts/native-obsession/). The short version: GitHub Desktop is Electron, and it is slow on large repositories. JayJay has a Rust core, SwiftUI on macOS, and GPUI on Linux and Windows.
 
-## The real problem was the diff
+## The real problem was code review
 
-The second half of that first message was about the diff. That was the real itch, and the diff is where you spend most of your time in any client, so it was the first thing I had to get right.
+The second half of that first message was about the diff. That was the real itch: most of code review is reading diffs, so it was the first thing I had to get right.
 
 GitHub has two products for looking at code, the desktop app and the pull request page. I had trouble reviewing in both.
 
 **The desktop app** is built for committing, not for reading. Every changed file lands in one list, already checked, which is how the app stages it for the next commit. When an agent has worked for an hour and nothing is committed yet, that list is the whole working copy, and nothing tells you what changed since you last looked. So I reviewed with an inverse trick: I unstaged a file to mean "I have read this one". A checkbox that means *staged* was standing in for *reviewed*, backwards. It is not intuitive at all.
 
-**The pull request page** has the force push. It tells you someone "force-pushed from `abc123` to `def456`". Sometimes the compare link shows the two lines that changed. Sometimes the branch was rebased and it shows you everything, and you have no idea what is different from what you read yesterday. It is worse if you review commit by commit: the commits you worked through are replaced by new ones, and your progress is gone.
+**The pull request page** has the force push. It tells you someone force-pushed from `abc123` to `def456`, and clicking Compare is a coin toss. Sometimes it shows the two lines that changed. Sometimes a rebase dumps everything on the screen and you have no idea what differs from yesterday. Other times it straight up says *"Nothing changed"* — which makes no sense, because *something* obviously changed, even if only metadata or parents; what we actually care about is whether the content changed. It is worse if you review commit by commit: the commits you worked through are replaced by new ones, and your progress is gone.
 
 Both products assume the same thing: history only grows, and you review once. Neither is true any more. Agents rewrite. They amend, rebase, and regenerate, and the thing you reviewed an hour ago is gone.
 
-## Then review became the point
+## Then review became the core workflow
 
-JayJay started as a jj client, and it is a full one now: the change graph, rebase, squash and split, bookmarks, workspaces, conflicts, stacked pull requests. But review became its center, for a plain reason: Codex and Claude wrote almost all of it, and I had to review what they wrote.
+JayJay started as a jj client, and it is a full one now: the change graph, rebase, squash and split, bookmarks, workspaces, conflicts, stacked pull requests. But review became its core workflow for a plain reason: Codex and Claude wrote almost all of it, and I had to review what they wrote every day. You may not like every opinion baked into it, and that is fine — it is my daily driver.
 
 Doing that every day changed what I think review is. Review used to mean reading a diff line by line. That does not scale to what agents produce, and it was never the point. An agent can write the code, write the tests, and review its own diff. The one thing it cannot supply is the fact that a person looked. What a change needs before it lands is **proof of human attention**.
 
@@ -70,22 +72,22 @@ Attention is the scarce thing, and a review tool should be built to spend it wel
 
 JayJay is more than one app now. It is a small suite, and every part exists to help you focus your attention and show the proof of it:
 
-- **The app** is a full jj client with review built in.
+- **The app** is a full jj client with review built in, including SSH support for remote repositories. The era of sitting in front of a single desktop all day is over; working across remote machines and reviewing on the go is the new normal.
 - **The `jayjay` command and agent skill** are the agent's side. The agent reads the notes I leave on a line, fixes them, resolves them, and marks the trivial files before I start.
 - **[JayJay Diff](https://diff.hewig.dev)** is the same review in a browser, for any public GitHub pull request, comparison, or commit. It needs no jj and no install: swap `github.com` for `diff.hewig.dev` in the URL.
 
 ## How I review now
 
-I read less code than I used to, and I think I review better.
+I read far less code than I used to. It is not that I review more thoroughly; it is that I trust frontier models' intelligence to get the details right, and treat them like very smart colleagues:
 
 - **Intent first.** What was this change supposed to do, and does the description say so?
 - **Then shape, not lines.** Is the folder structure right? Does each file have one responsibility? A change with the right shape and a wrong line is easy to fix. The reverse is not.
 - **Then proof matched to the change.** I ask the agent to show me, not tell me. A UI change comes with a screenshot or a recording from the running app. A bug fix comes with the test that failed before and passes now. A performance change comes with a before and after measurement. Looking at a screenshot takes five seconds and tells me more than the fifty lines that produced it.
-- **Then an independent review.** A fresh agent that did not write the change and does not share its context reads the diff as an adversary. I tell it to stop once the design is settled. Left alone it will find edge cases forever.
+- **Then an independent peer review.** A fresh agent that did not write the change and does not share its context reads the diff as an adversary. Once the design is settled, I ignore the minor edge cases — left alone, the reviewer agent will keep digging them up forever.
 
 ## Where it is
 
-Software is on demand now, but only the first version. Writing the code was the easy part. Polish is what takes the time, because polish is attention too: using the app every day, noticing what feels wrong, and deciding what right looks like. No agent can do that part for me.
+Software really has entered the era of [Tailorware](/posts/tailorware/), but only for the first version. Writing the code was the easy part. Polish is what takes the time, because polish is attention too: using the app every day, noticing what feels wrong, and deciding what right looks like. No agent can do that part for me.
 
 So JayJay is not polished, and I waited to announce it because of that. Then I understood that you never finish polishing.
 
