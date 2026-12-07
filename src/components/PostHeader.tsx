@@ -47,6 +47,7 @@ const PostHeader = ({
                 <span
                   key={tr.locale}
                   aria-current="page"
+                  lang={LOCALE_META[tr.locale].htmlLang}
                   className="text-ink underline decoration-1 underline-offset-4"
                 >
                   {LOCALE_META[tr.locale].nativeName}
@@ -56,6 +57,8 @@ const PostHeader = ({
                   key={tr.locale}
                   href={tr.url}
                   hrefLang={LOCALE_META[tr.locale].htmlLang}
+                  lang={LOCALE_META[tr.locale].htmlLang}
+                  data-locale={tr.locale}
                   className="text-muted transition-colors hover:text-ink hover:underline hover:decoration-dashed hover:underline-offset-4"
                 >
                   {LOCALE_META[tr.locale].nativeName}
@@ -70,9 +73,8 @@ const PostHeader = ({
         <aside className="mt-6 border border-dashed border-ink/50 bg-panel-2/40 px-4 py-3 text-sm leading-relaxed text-ink/90">
           <span className="font-serif font-medium italic text-ink">
             {formattedUpdatedDate ? t.updatedOn(formattedUpdatedDate) : t.updatedLabel}
-            {locale === 'en' ? ':' : '：'}
           </span>
-          {locale === 'en' ? ' ' : ''}
+          {t.updateNoteSeparator}
           {content.updateNote}
         </aside>
       )}

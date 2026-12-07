@@ -53,6 +53,8 @@ export type UiCopy = {
     byAuthorOn: (author: string, date: string) => string;
     updatedOn: (date: string) => string;
     updatedLabel: string;
+    /** Punctuation and spacing between the update label and the note. */
+    updateNoteSeparator: string;
     availableIn: string;
     breadcrumbHome: string;
     breadcrumbBlog: string;
@@ -126,6 +128,7 @@ export const ui: Record<Locale, UiCopy> = {
       byAuthorOn: (author, date) => `By ${author} on ${date}`,
       updatedOn: (date) => `Updated ${date}`,
       updatedLabel: 'Updated',
+      updateNoteSeparator: ': ',
       availableIn: 'Read in',
       breadcrumbHome: 'Home',
       breadcrumbBlog: 'Blog',
@@ -199,6 +202,7 @@ export const ui: Record<Locale, UiCopy> = {
       byAuthorOn: (author, date) => `${author} · ${date}`,
       updatedOn: (date) => `更新于 ${date}`,
       updatedLabel: '更新说明',
+      updateNoteSeparator: '：',
       availableIn: '其他语言',
       breadcrumbHome: '首页',
       breadcrumbBlog: '博客',
@@ -272,6 +276,7 @@ export const ui: Record<Locale, UiCopy> = {
       byAuthorOn: (author, date) => `${author} · ${date}`,
       updatedOn: (date) => `更新於 ${date}`,
       updatedLabel: '更新說明',
+      updateNoteSeparator: '：',
       availableIn: '其他語言',
       breadcrumbHome: '首頁',
       breadcrumbBlog: '部落格',
@@ -345,6 +350,7 @@ export const ui: Record<Locale, UiCopy> = {
       byAuthorOn: (author, date) => `${author} · ${date}`,
       updatedOn: (date) => `${date} 更新`,
       updatedLabel: '更新',
+      updateNoteSeparator: '：',
       availableIn: '他の言語',
       breadcrumbHome: 'ホーム',
       breadcrumbBlog: 'ブログ',

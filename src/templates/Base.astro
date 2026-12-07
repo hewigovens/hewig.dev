@@ -226,8 +226,9 @@ const rssHref = localizedRssPath(activeLocale);
           document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
         });
 
-        // An explicit language pick wins over browser-language detection from now on.
-        document.querySelectorAll('[data-lang-menu] a[data-locale]').forEach(function (a) {
+        // An explicit language pick (navbar menu or a post's translation links)
+        // wins over browser-language detection from now on.
+        document.querySelectorAll('a[data-locale]').forEach(function (a) {
           a.addEventListener('click', function () {
             try { localStorage.setItem('hewig-lang', a.getAttribute('data-locale')); } catch (err) {}
           });
