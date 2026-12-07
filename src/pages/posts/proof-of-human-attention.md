@@ -4,7 +4,7 @@ title: 'Proof of Human Attention'
 description: 'How a GitHub Desktop patch became JayJay, a native jj client and review tools for working with agents, and why review is about attention, not lines.'
 pubDate: 2026-11-14T00:00:00Z
 updatedDate: 2026-12-07T00:00:00Z
-updateNote: 'Added why I stopped maintaining the GitHub Desktop fork, JayJay’s SSH support for remote repositories, and a sharper take on how I review now.'
+updateNote: 'Added why I stopped maintaining the GitHub Desktop fork, JayJay’s SSH support for remote repositories, and how I review now.'
 imgSrc: '/assets/images/proof-of-human-attention.webp'
 imgAlt: 'The JayJay blue jay looking at one unreviewed file in a list where two are already checked'
 draft: false
@@ -20,7 +20,7 @@ The patch worked. I used it every day and published builds of the fork. Then it 
 
 In June I sent [the work](https://github.com/desktop/desktop/pull/22382) upstream anyway: 1,123 lines, 21 files, three demo videos. A bot closed the pull request three days later because the issue it fixed had no `help wanted` label. I opened a narrower issue. A bot answered that one too: *we are not committing to implementing this feature at this time.*
 
-I do not blame the maintainers. A nine-year-old request is an answer in itself. I carried the patch through twelve upstream releases before finally deciding to stop maintaining the fork — the last straw was watching the macOS app bloat to nearly 1 GB after 145 Git symlinks got expanded into duplicate binaries (I filed [an issue](https://github.com/desktop/desktop/issues/23236) for it). Either way, a second window was never the real problem.
+I do not blame the maintainers. A nine-year-old request is an answer in itself. I carried the patch through twelve upstream releases before finally deciding to stop maintaining the fork — the last straw was watching the macOS app bloat to nearly 1 GB after 145 Git symlinks got expanded into separate executables at packaging time, adding almost 500 MB of dead weight (I filed [an issue](https://github.com/desktop/desktop/issues/23236) for it). Looking back, a second window was never the real problem.
 
 ## jj, and no GUI that felt native
 
@@ -31,7 +31,7 @@ Back in March, when the fork was a few days old, I kept seeing [Jujutsu](https:/
 - **Lightweight workspaces.** Each agent gets its own directory on the same repository.
 - **Undo and conflicts built in.** Every operation can be undone, and a conflict is a state you can leave and come back to, not an emergency.
 
-History that is meant to be rewritten is exactly what agents produce. I tried the GUIs that existed. None of them felt native on the Mac.
+History that is meant to be rewritten is exactly what agents produce, and jj was designed for that from the start. I tried the GUIs that existed. None of them felt native on the Mac.
 
 A few years ago that would have been the end of it. I would have added a thumbs-up to somebody's issue and waited, the way 205 people are still waiting for a second window. But this is the era of [Tailorware](/posts/tailorware/). If the tool you want does not exist, you can just build it, for yourself, this week. So nine days after that first message about GitHub Desktop, I made the first commit of JayJay.
 
@@ -45,7 +45,7 @@ GitHub has two products for looking at code, the desktop app and the pull reques
 
 **The desktop app** is built for committing, not for reading. Every changed file lands in one list, already checked, which is how the app stages it for the next commit. When an agent has worked for an hour and nothing is committed yet, that list is the whole working copy, and nothing tells you what changed since you last looked. So I reviewed with an inverse trick: I unstaged a file to mean "I have read this one". A checkbox that means *staged* was standing in for *reviewed*, backwards. It is not intuitive at all.
 
-**The pull request page** has the force push. It tells you someone force-pushed from `abc123` to `def456`, and clicking Compare is a coin toss. Sometimes it shows the two lines that changed. Sometimes a rebase dumps everything on the screen and you have no idea what differs from yesterday. Other times it straight up says *"Nothing changed"* — which makes no sense, because *something* obviously changed, even if only metadata or parents; what we actually care about is whether the content changed. It is worse if you review commit by commit: the commits you worked through are replaced by new ones, and your progress is gone.
+**The pull request page** has the force push. It randomly tells you someone force-pushed from `abc123` to `def456`, and clicking Compare is a coin toss. Sometimes it shows the two lines that changed. When a rebase is involved, it either dumps everything on the screen and you have no idea what differs from yesterday, or it straight up says *"Nothing changed"* — which cannot be right. *Something* changed; the page just cannot tell metadata changes from content changes, and whether the content changed is what I actually care about. It is worse if you review commit by commit: the commits you worked through are replaced by new ones, and your progress is gone.
 
 Both products assume the same thing: history only grows, and you review once. Neither is true any more. Agents rewrite. They amend, rebase, and regenerate, and the thing you reviewed an hour ago is gone.
 
@@ -68,7 +68,7 @@ Attention is the scarce thing, and a review tool should be built to spend it wel
 
 **Make attention cheap to spend.** Reviewed files hide. The tree view shows the shape of a change before any line of it. The next unreviewed file opens by itself, and everything has a keyboard shortcut. Marks work on hunks too, so you can mark part of a file as reviewed.
 
-**Make attention survive rewrites.** This is the force-push problem again. Review marks belong to the content, so a rebase that changes nothing keeps them, and only what really changed comes back as unreviewed. You can review a stack one change at a time, publish it as one pull request per change, and keep the Viewed marks in sync with GitHub.
+**Make attention survive rewrites.** This is the force-push problem again. Review marks belong to the content, not the commit hash, so a rebase that changes nothing keeps them, and only what really changed comes back as unreviewed. You can review a stack one change at a time, publish it as one pull request per change, and keep the Viewed marks in sync with GitHub.
 
 JayJay is more than one app now. It is a small suite, and every part exists to help you focus your attention and show the proof of it:
 
@@ -78,7 +78,7 @@ JayJay is more than one app now. It is a small suite, and every part exists to h
 
 ## How I review now
 
-I read far less code than I used to. It is not that I review more thoroughly; it is that I trust frontier models' intelligence to get the details right, and treat them like very smart colleagues:
+I read far less code than I used to. It is not that I review more thoroughly; it is that I trust frontier models' intelligence to get most of the details right, and treat them like very smart colleagues:
 
 - **Intent first.** What was this change supposed to do, and does the description say so?
 - **Then shape, not lines.** Is the folder structure right? Does each file have one responsibility? A change with the right shape and a wrong line is easy to fix. The reverse is not.

@@ -75,8 +75,8 @@ export const projects: ProjectEntry[] = [
     name: 'JayJay',
     description: {
       en: 'A native macOS GUI for Jujutsu (jj) with a DAG, side-by-side diffs, interdiff, and conflict resolution. Built with Rust and SwiftUI.',
-      zh: '用 Rust 与 SwiftUI 打造的原生 macOS Jujutsu (jj) 客户端，提供提交 DAG、并排 Diff、Interdiff 与冲突解决体验。',
-      'zh-hant': '用 Rust 與 SwiftUI 打造的原生 macOS Jujutsu (jj) 客戶端，提供提交 DAG、並排 Diff、Interdiff 與衝突解決體驗。',
+      zh: '用 Rust 与 SwiftUI 写的原生 macOS Jujutsu (jj) 客户端，提供提交 DAG、并排 Diff、Interdiff 与冲突解决体验。',
+      'zh-hant': '用 Rust 與 SwiftUI 寫的原生 macOS Jujutsu (jj) 客戶端，提供提交 DAG、並排 Diff、Interdiff 與衝突解決體驗。',
       ja: 'Rust と SwiftUI で作った Jujutsu (jj) 向けネイティブ macOS GUI。DAG 表示、並列 Diff、Interdiff、コンフリクト解消を備えています。',
     },
     img: { src: '/assets/images/project-jayjay.svg', alt: 'JayJay macOS app', compact: true },

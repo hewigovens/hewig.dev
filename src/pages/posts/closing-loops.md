@@ -4,7 +4,7 @@ title: 'Closing Loops'
 description: 'Three old apps, a decade apart — and what rewriting them taught me about indie dev in the AI coding era.'
 pubDate: 2026-04-22T00:00:00Z
 updatedDate: 2026-12-07T00:00:00Z
-updateNote: 'Added a follow-up on revisiting hw-core a few months later with Opus 5.5 and Codex Astra.'
+updateNote: 'Added a follow-up on revisiting hw-core a few months later: Opus 5.5 and Codex Astra were strong enough to finish the migration and cleanup in one afternoon, and add Ledger support in another.'
 imgSrc: '/assets/images/closing-loops.webp'
 imgAlt: 'Glowing concentric rings'
 draft: false
@@ -36,13 +36,13 @@ The original was my favorite project, full of every macOS trick I had picked up 
 
 Modern macOS does not forgive that kind of code anymore. SIP, notarization, hardened runtime, Apple Silicon — the platform made most of those tricks either impossible or embarrassing. For years, whenever I thought about reviving GhostTile, the honest answer was "please disable SIP and trust me," and I could not live with that.
 
-What actually changed was not the platform. It was that the agents got good enough to help me list and verify what still works on modern macOS, read the old code to see what was still worth bringing forward, and rebuild the rest around constraints that are real today. The new [GhostTile](https://github.com/hewigovens/ghosttile-cli) still does unusual things — it stages a helper dylib, patches the target binary, re-signs ad hoc — but the architecture is honest and the repo is public. That feels right. I wrote a longer note on [why and how I rewrote it](/posts/rewriting-ghosttile/) if you are curious about the details.
+What actually changed was not the platform. It was that the agents got good enough to help me list and verify what still works on modern macOS, read the old code to see what was still worth bringing forward, and rebuild the rest around constraints that are real today. The new [GhostTile](https://github.com/hewigovens/ghosttile-cli) still does unusual things — it injects a helper dylib, patches the target binary, re-signs ad hoc — but the architecture is honest and the repo is public. That feels right. I wrote a longer note on [why and how I rewrote it](/posts/rewriting-ghosttile/) if you are curious about the details.
 
 ## The indie part
 
-None of these apps ever took off commercially. GhostTile came the closest to being a real product, and even that is generous. But I learned something from each of them — macOS internals, TLS, cross-platform Swift — and every so often someone would email me about a bug or a small feature, which was always the better part of shipping.
+None of these apps ever took off commercially. GhostTile came the closest to a product that actually sold, and that is about it. But I learned something from each of them — macOS internals, TLS, cross-platform Swift — and every so often someone would email me about a bug or a small feature, which was always the better part of shipping.
 
-I am at a stage now where I do not need side projects to pay for themselves, and that frees them to be what they always wanted to be. The repos are public. No paywalls, no license keys, no enforcement. Each one has a GitHub Sponsors button — if something I built helps you and you feel like chipping in, great; if not, also great. My "ambitious" goal is around $100–200 a month, enough to cover my AI subscriptions, which is a very 2026 sentence and one I enjoy writing.
+I am at a stage now where I no longer need side projects to support me, and that frees them to be what they were always meant to be. The repos are public. No paywalls, no license keys, no enforcement. Each one has a GitHub Sponsors button — if something I built helps you and you feel like chipping in, great; if not, also great. My "ambitious" goal is around $100–200 a month, enough to cover my AI subscriptions, which is a very 2026 sentence and one I enjoy writing.
 
 The real reward is still just hearing from someone who uses it.
 
@@ -54,7 +54,7 @@ The motivation is different now, but the method survives. Agents can write plaus
 
 So my default flipped. Instead of writing everything by hand out of principle, I pick *one thing I actually want to learn* and build that from scratch. The rest — the parts I already know — I am happy to let the agent do.
 
-The more ambitious version of that right now is [hw-core](https://github.com/hewigovens/hw-core), the project where I most deliberately use "build it yourself so it actually lives in your head" as the rule. Even there, the line keeps moving. When I first implemented Trezor support, I was still working with models, just earlier ones, and debugging was a real struggle. When I revisited it a few months later, Opus 5.5 and Codex Astra were already so capable that in one afternoon they migrated hw-core from my hand-rolled Rust THP (Trezor Host Protocol) stack to Trezor's own Rust implementation, which did not exist when I started, and cleaned up the code. Another afternoon added Ledger support.
+The most hardcore version of that right now is [hw-core](https://github.com/hewigovens/hw-core). When I first implemented the Trezor protocol, I was working with models too, but they were not strong enough yet, and debugging was a real struggle. When I revisited it a few months later, frontier models had improved absurdly fast: Opus 5.5 and Codex Astra were already so capable that in one afternoon they migrated hw-core from my hand-rolled Rust THP (Trezor Host Protocol) stack to Trezor's own Rust implementation, which did not exist when I started, and cleaned up the code along the way. Another afternoon added Ledger support.
 
 [JayJay](https://github.com/hewigovens/jayjay) is another version of the same instinct — a native macOS GUI for [Jujutsu](https://github.com/jj-vcs/jj), written in Rust and SwiftUI. Rust and SwiftUI I already love — I wrote [a whole post](/posts/native-obsession/) about why that is the native combination. What was new to me was jj itself. So building JayJay from scratch turned out to be the most direct way to actually learn the tool.
 

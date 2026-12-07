@@ -59,7 +59,7 @@ That last point mattered a lot. I did not want an archaeology project. I wanted 
 
 ## What Changed in the New GhostTile
 
-The new GhostTile still does unusual things, but it is more deliberate about them.
+The new GhostTile still does very unusual things, but it is more restrained and deliberate about them.
 
 The core now revolves around preparing apps in a cleaner, more explicit way: staging `ghosthide.dylib`, patching the target executable to load it, re-signing the app, and making restore paths clearer when something goes wrong.
 
@@ -82,7 +82,7 @@ I also brought back the parts that still feel essential to GhostTile:
 
 This is a new repo because it is a new chapter for the project.
 
-I am keeping the BSL license as it is, but more as a reminder than something I want to enforce aggressively. I am making the source available because I no longer feel a strong need to treat GhostTile like a closed commercial product. It is still unusual software, but it is less black-magic-heavy than the old version, and I think people may still want to use it.
+I am keeping the BSL license as it is, but more as a statement than something I intend to enforce aggressively. I am making the source available because I no longer feel a strong need to treat GhostTile like a closed commercial product. It is still unusual software, but it is less black-magic-heavy than the old version, and I think people may still want to use it.
 
 More importantly, making it public gives GhostTile a better future.
 
