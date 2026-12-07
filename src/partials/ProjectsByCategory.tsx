@@ -5,34 +5,37 @@ import {
   projects,
   resolveLink,
 } from '@/data/projects';
+import type { Locale } from '@/i18n/utils';
+import { ui } from '@/i18n/ui';
 
-const ProjectsByCategory = () => {
+type IProjectsByCategoryProps = {
+  locale?: Locale;
+};
+
+const ProjectsByCategory = ({ locale = 'en' }: IProjectsByCategoryProps) => {
+  const labels = categoryLabels[locale];
   const grouped = categoryOrder.map((cat) => ({
     category: cat,
-    label: categoryLabels[cat],
+    label: labels[cat],
     items: projects.filter((p) => p.category === cat),
   }));
 
   return (
-    <Section
-      titleAs="h1"
-      title="All projects"
-    >
-      <div className="flex flex-col gap-10">
+    <Section titleAs="h1" title={ui[locale].projects.heading}>
+      <div className="flex flex-col space-y-16">
         {grouped.map(({ category, label, items }) => (
           <div key={category}>
-            <h2 className="text-lg font-semibold mb-4 text-muted">
+            <h2 className="mb-8 font-serif text-xl italic text-ink sm:mb-10 sm:text-2xl">
               {label}
             </h2>
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col space-y-10 sm:space-y-12">
               {items.map((entry) => (
                 <Project
                   key={entry.name}
                   name={entry.name}
-                  description={entry.description}
+                  description={entry.description[locale]}
                   link={resolveLink(entry)}
-                  img={entry.img}
-                  tags={entry.tags}
+                  locale={locale}
                 />
               ))}
             </div>

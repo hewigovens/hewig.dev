@@ -1,0 +1,509 @@
+---
+import { Section, Tags } from "@/components";
+import { corePageAlternates, localizedPath, type Locale } from "@/i18n/utils";
+import Base from "@/templates/Base.astro";
+import { PERSON_ID, abs } from "@/utils/seo";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props as Props;
+
+type LabApp = {
+  name: string;
+  tagline: string;
+  url: string;
+  img: string;
+  blurb: string;
+  bullets: string[];
+  tags: string[];
+};
+
+type LabContent = {
+  title: string;
+  description: string;
+  eyebrow: string;
+  introBeforeLink: string;
+  introAfterLink: string;
+  openApp: (name: string) => string;
+  moreOnBenchBeforeLink: string;
+  moreOnBenchAfterLink: string;
+  howBuiltTitle: string;
+  howBuiltBody: string;
+  apps: LabApp[];
+};
+
+const contentByLocale: Record<Locale, LabContent> = {
+  en: {
+    title: "Zoey's Lab — small learning apps for children | Tao Xu",
+    description:
+      "Five free, ad-free learning apps that started as my daughter's ideas, shaped together until they ran. Huely mixes colour in ink and light; Ditty teaches Morse code by sending it; Tessa climbs shapes from a point to a tesseract; Lilt plays the tunes you write; Orbi swings worlds around the Sun. All install to a home screen and work offline.",
+    eyebrow: "// her ideas, shaped together",
+    introBeforeLink:
+      "The ideas here are my daughter's. She works out what an app should do and how it ought to feel, and we shape it together until it runs — which has been more fun than anything else I built this year. Here are five of them, with more on the bench, all living together at ",
+    introAfterLink:
+      ". All are free, all work offline once installed, and none has ads, tracking, or an account to make.",
+    openApp: (name) => `Open ${name}`,
+    moreOnBenchBeforeLink: "More labs are on the bench at ",
+    moreOnBenchAfterLink: ".",
+    howBuiltTitle: "How they are built",
+    howBuiltBody:
+      "All five are Vite, React and TypeScript, sharing one set of conventions in a small monorepo: an engine with a test suite written before any interface, hash routing so the whole thing is a static file, a service worker for offline use, and English, Japanese and Chinese throughout. Nothing leaves the device — photos are read in the browser, and progress lives in local storage.",
+    apps: [
+      {
+        name: "Huely",
+        tagline: "A colour-mixing lab",
+        url: "https://huely.zoeyslab.com",
+        img: "/assets/images/project-huely.svg",
+        blurb:
+          "Drip cyan, magenta, yellow and black and watch them blend the way real ink does — magenta and yellow make red, not mud. Then turn the lights off and cross red, green and blue beams that add up to white instead. Two opposite kinds of colour over one engine.",
+        bullets: [
+          "58 quests across both media, scored on how close you get",
+          "76 colours the world's cultures named, with their stories",
+          "Palettes pulled from your own photos, entirely on device",
+          "A jar you keep, printable as a palette sheet",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Colour science"],
+      },
+      {
+        name: "Ditty",
+        tagline: "A Morse code lab",
+        url: "https://ditty.zoeyslab.com",
+        img: "/assets/images/project-ditty.svg",
+        blurb:
+          "Tap for a dit, hold for a dah. Every mark is drawn as long as you held it, so the ratio that makes Morse readable — one for a dit, three for a dah — is something you can see before anyone explains it. Or send it as light from a signal lamp instead.",
+        bullets: [
+          "Quests in Koch order, the way Morse is actually taught",
+          "A playable alphabet where every key wears its own code",
+          "Farnsworth timing: letters stay honest, the gaps stretch",
+          "The history of Morse, from 1838 to the amateurs still on air",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Web Audio"],
+      },
+      {
+        name: "Tessa",
+        tagline: "A shape lab",
+        url: "https://tessa.zoeyslab.com",
+        img: "/assets/images/project-tessa.svg",
+        blurb:
+          "Every shape is the shape below it, dragged — a point to a line, a square to a cube, one more drag to the tesseract. Draw a shape with one finger and it is named and scored; pull flat shapes into prisms and pyramids by hand; fold six squares into a cube; slice solids to find the hexagon hiding in every cube.",
+        bullets: [
+          "Sixteen shapes recognised and scored, hearts and teardrops included",
+          "The dimensional ladder from 0D to 4D, with every name's story",
+          "Exactly 11 cube nets to find, and a fold that proves each one",
+          "Apple Pencil support: pressure strokes, palm rejection, hover",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Geometry"],
+      },
+      {
+        name: "Lilt",
+        tagline: "A music lab",
+        url: "https://zoeyslab.com/music/",
+        img: "/assets/images/project-lilt.svg",
+        blurb:
+          "Tap a few dots onto a paper roll of eight notes and sixteen steps, and a music box plays your tune. Change the tempo, pick bells, plucked strings or soft clouds, and keep the tunes you love in a drawer. No lessons, just listening.",
+        bullets: [
+          "Nine rooms, from Compose and Waves to Tune and Read",
+          "Reads every sign on a page of sheet music from a photo or a PDF",
+          "56 instruments opened up to show where the sound comes from",
+          "Tunes a violin or a shamisen, with a blank staff to write on",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Web Audio"],
+      },
+      {
+        name: "Orbi",
+        tagline: "A space lab, still on the bench",
+        url: "https://zoeyslab.com/space/",
+        img: "/assets/images/project-orbi.svg",
+        blurb:
+          "Drag your own world out from the Sun and watch its year grow longer — Kepler's rule, which every planet keeps. Find your age on Mercury, jump nearly two metres on the Moon, and see why a day on Mercury lasts two of its years.",
+        bullets: [
+          "Nine rooms: Orbit, Years, Weigh me, Spin, Goldilocks and more",
+          "Voyager, Cassini, Perseverance and twelve more NASA explorers to follow",
+          "Light from Andromeda and twelve more galaxies",
+          "Your age and your weight on every planet",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Astronomy"],
+      },
+    ],
+  },
+  zh: {
+    title: "Zoey's Lab — 给孩子的小型互动学习实验室 | Tao Xu",
+    description:
+      "五个免费、无广告的互动学习小应用，创意全部来自我女儿，我们一起把它们打磨成形：Huely 探索颜料与光线的混色，Ditty 用敲击感受摩尔斯电码，Tessa 从一个点一路拖拽到四维超立方体，Lilt 用八音盒弹出你写的小曲，Orbi 让你把星球拖离太阳、看它的一年变长。支持添加到主屏幕，离线也能玩。",
+    eyebrow: "// 她的点子，我们一起实现",
+    introBeforeLink:
+      "这里的点子全来自我女儿。她来构想一个应用该有什么功能、摸起来该是什么感觉，然后我们一起把它做出来，比我今年做的任何项目都开心。这里收录了其中五个，工作台上还有更多正在酝酿，全都放在 ",
+    introAfterLink:
+      "。全部免费，安装后可离线使用，没有广告和追踪，也不用注册账号。",
+    openApp: (name) => `打开 ${name}`,
+    moreOnBenchBeforeLink: "更多实验还在工作台上，欢迎去 ",
+    moreOnBenchAfterLink: " 看看。",
+    howBuiltTitle: "它们是怎么做的",
+    howBuiltBody:
+      "五个应用都基于 Vite、React 和 TypeScript，放在同一个小 monorepo 里共享一套工程规范：先写核心引擎和单元测试再画界面，用 hash 路由保证纯静态部署，配好 Service Worker 支持离线，并内置中、英、日三语。所有数据都留在本地：照片在浏览器里读取，学习进度只存在 localStorage。",
+    apps: [
+      {
+        name: "Huely",
+        tagline: "色彩混合实验室",
+        url: "https://huely.zoeyslab.com",
+        img: "/assets/images/project-huely.svg",
+        blurb:
+          "滴入青、品红、黄、黑，看它们像真实颜料一样混合：品红加黄是正红，不是脏泥巴。再关上灯，让红、绿、蓝三束光交汇成白色。同一套引擎，两种相反的混色：减色和加色。",
+        bullets: [
+          "横跨颜料与光线两种媒介的 58 个调色挑战，按接近程度打分",
+          "收录世界各地文化命名的 76 种色彩与它们背后的故事",
+          "直接从自己的照片中提取配色，全程在本地完成",
+          "把调出的颜色装进罐子收藏，还能打印成实体色卡",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Colour science"],
+      },
+      {
+        name: "Ditty",
+        tagline: "摩尔斯电码实验室",
+        url: "https://ditty.zoeyslab.com",
+        img: "/assets/images/project-ditty.svg",
+        blurb:
+          "轻点是“滴”，长按是“答”。按多久，屏幕上的符号就画多长。不用听大人讲道理，一眼就能看出摩尔斯电码 1:3 的节奏。也可以切到信号灯模式，用闪光发报。",
+        bullets: [
+          "按真正教学采用的 Koch 顺序编排闯关任务",
+          "可敲击的字母表，每个按键都自带对应电码",
+          "支持 Farnsworth 节奏：单字保持标准速度，只拉长字间距",
+          "串起摩尔斯电码的历史，从 1838 年一路讲到今天仍在通联的业余无线电爱好者",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Web Audio"],
+      },
+      {
+        name: "Tessa",
+        tagline: "几何与维度实验室",
+        url: "https://tessa.zoeyslab.com",
+        img: "/assets/images/project-tessa.svg",
+        blurb:
+          "每个维度都是把低一维的图形再拉一步：点拉成线，正方形拉成立方体，再拉一步就是四维超立方体。用手指画个图形，就能识别并打分；把平面图形拉成棱柱和棱锥；把六个正方形折成立方体；还能切开立体，找出藏在立方体里的正六边形。",
+        bullets: [
+          "支持识别并评分 16 种图形，连爱心和水滴都算在内",
+          "从 0D 到 4D 的维度阶梯，附带每个名称的由来",
+          "正好 11 种正方体展开图等你发现，每一种都能亲手折叠验证",
+          "支持 Apple Pencil：压感笔迹、防误触与悬停预览",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Geometry"],
+      },
+      {
+        name: "Lilt",
+        tagline: "音乐实验室",
+        url: "https://zoeyslab.com/music/",
+        img: "/assets/images/project-lilt.svg",
+        blurb:
+          "在一卷有八个音、十六步的纸带上点几个点，八音盒就会弹出属于你的曲子。可以调快慢，换成铃铛、拨弦或柔和的云朵音色，喜欢的曲子就收进抽屉里。不上课，只管听。",
+        bullets: [
+          "九个房间：从作曲、声波到调音、识谱",
+          "拍张照片或导入 PDF，就能读出整页乐谱上的每个记号",
+          "拆开 56 种乐器，看看声音从哪里来",
+          "能给小提琴或三味线调音，还有空白五线谱可以自己写",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Web Audio"],
+      },
+      {
+        name: "Orbi",
+        tagline: "太空实验室，原型阶段",
+        url: "https://zoeyslab.com/space/",
+        img: "/assets/images/project-orbi.svg",
+        blurb:
+          "把你自己的星球从太阳身边拖远，看它的一年慢慢变长。这就是每颗行星都遵守的开普勒定律。算算你在水星上几岁，在月球上一跳将近两米，再看看为什么水星上的一天等于它的两年。",
+        bullets: [
+          "九个房间：轨道、年岁、称体重、自转、宜居带等",
+          "跟随旅行者号、卡西尼号、毅力号以及另外 12 个 NASA 探测器",
+          "追随来自仙女座星系和另外 12 个星系的光",
+          "看看你在每颗行星上的年龄和体重",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Astronomy"],
+      },
+    ],
+  },
+  'zh-hant': {
+    title: "Zoey's Lab — 給孩子的小型互動學習實驗室 | Tao Xu",
+    description:
+      "五個免費、無廣告的互動學習小應用，創意全部來自我女兒，我們一起把它們打磨成形：Huely 探索顏料與光線的混色，Ditty 用敲擊感受摩爾斯電碼，Tessa 從一個點一路拖曳到四維超立方體，Lilt 用八音盒彈出你寫的小曲，Orbi 讓你把星球拖離太陽、看它的一年變長。支援加入主畫面，離線也能玩。",
+    eyebrow: "// 她的點子，我們一起實現",
+    introBeforeLink:
+      "這裡的點子全來自我女兒。她來構想一個應用該有什麼功能、摸起來該是什麼感覺，然後我們一起把它做出來，比我今年做的任何專案都開心。這裡收錄了其中五個，工作台上還有更多正在醞釀，全都放在 ",
+    introAfterLink:
+      "。全部免費，安裝後可離線使用，沒有廣告和追蹤，也不用註冊帳號。",
+    openApp: (name) => `開啟 ${name}`,
+    moreOnBenchBeforeLink: "更多實驗還在工作台上，歡迎去 ",
+    moreOnBenchAfterLink: " 看看。",
+    howBuiltTitle: "它們是怎麼做的",
+    howBuiltBody:
+      "五個應用都基於 Vite、React 和 TypeScript，放在同一個小 monorepo 裡共享一套工程規範：先寫核心引擎和單元測試再畫介面，用 hash 路由保證純靜態部署，配好 Service Worker 支援離線，並內建中、英、日三語。所有資料都留在本機：照片在瀏覽器裡讀取，學習進度只存在 localStorage。",
+    apps: [
+      {
+        name: "Huely",
+        tagline: "色彩混合實驗室",
+        url: "https://huely.zoeyslab.com",
+        img: "/assets/images/project-huely.svg",
+        blurb:
+          "滴入青、洋紅、黃、黑，看它們像真實顏料一樣混合：洋紅加黃是正紅，不是髒泥巴。再關上燈，讓紅、綠、藍三束光交匯成白色。同一套引擎，兩種相反的混色：減色和加色。",
+        bullets: [
+          "橫跨顏料與光線兩種媒介的 58 個調色挑戰，按接近程度打分",
+          "收錄世界各地文化命名的 76 種色彩與它們背後的故事",
+          "直接從自己的照片中提取配色，全程在本地完成",
+          "把調出的顏色裝進罐子收藏，還能列印成實體色卡",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Colour science"],
+      },
+      {
+        name: "Ditty",
+        tagline: "摩爾斯電碼實驗室",
+        url: "https://ditty.zoeyslab.com",
+        img: "/assets/images/project-ditty.svg",
+        blurb:
+          "輕點是「滴」，長按是「答」。按多久，螢幕上的符號就畫多長。不用聽大人講道理，一眼就能看出摩爾斯電碼 1:3 的節奏。也可以切到訊號燈模式，用閃光發報。",
+        bullets: [
+          "按真正教學採用的 Koch 順序編排闖關任務",
+          "可敲擊的字母表，每個按鍵都自帶對應電碼",
+          "支援 Farnsworth 節奏：單字保持標準速度，只拉長字間距",
+          "串起摩爾斯電碼的歷史，從 1838 年一路講到今天仍在通聯的業餘無線電愛好者",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Web Audio"],
+      },
+      {
+        name: "Tessa",
+        tagline: "幾何與維度實驗室",
+        url: "https://tessa.zoeyslab.com",
+        img: "/assets/images/project-tessa.svg",
+        blurb:
+          "每個維度都是把低一維的圖形再拉一步：點拉成線，正方形拉成立方體，再拉一步就是四維超立方體。用手指畫個圖形，就能辨識並打分；把平面圖形拉成稜柱和稜錐；把六個正方形折成立方體；還能切開立體，找出藏在立方體裡的正六邊形。",
+        bullets: [
+          "支援辨識並評分 16 種圖形，連愛心和水滴都算在內",
+          "從 0D 到 4D 的維度階梯，附帶每個名稱的由來",
+          "正好 11 種正方體展開圖等你發現，每一種都能親手摺疊驗證",
+          "支援 Apple Pencil：壓感筆跡、防誤觸與懸停預覽",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Geometry"],
+      },
+      {
+        name: "Lilt",
+        tagline: "音樂實驗室",
+        url: "https://zoeyslab.com/music/",
+        img: "/assets/images/project-lilt.svg",
+        blurb:
+          "在一卷有八個音、十六步的紙帶上點幾個點，八音盒就會彈出屬於你的曲子。可以調快慢，換成鈴鐺、撥絃或柔和的雲朵音色，喜歡的曲子就收進抽屜裡。不上課，只管聽。",
+        bullets: [
+          "九個房間：從作曲、聲波到調音、識譜",
+          "拍張照片或匯入 PDF，就能讀出整頁樂譜上的每個記號",
+          "拆開 56 種樂器，看看聲音從哪裡來",
+          "能給小提琴或三味線調音，還有空白五線譜可以自己寫",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Web Audio"],
+      },
+      {
+        name: "Orbi",
+        tagline: "太空實驗室，原型階段",
+        url: "https://zoeyslab.com/space/",
+        img: "/assets/images/project-orbi.svg",
+        blurb:
+          "把你自己的星球從太陽身邊拖遠，看它的一年慢慢變長。這就是每顆行星都遵守的開普勒定律。算算你在水星上幾歲，在月球上一跳將近兩米，再看看為什麼水星上的一天等於它的兩年。",
+        bullets: [
+          "九個房間：軌道、年歲、稱體重、自轉、宜居帶等",
+          "跟隨旅行者號、卡西尼號、毅力號以及另外 12 個 NASA 探測器",
+          "追隨來自仙女座星系和另外 12 個星系的光",
+          "看看你在每顆行星上的年齡和體重",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Astronomy"],
+      },
+    ],
+  },
+  ja: {
+    title: "Zoey's Lab — 子どものための小さな学びのアプリ | Tao Xu",
+    description:
+      "娘のアイデアから生まれ、一緒に形にした無料・広告なしの学習アプリ。絵の具と光で色を混ぜる Huely、打って覚えるモールス信号の Ditty、点から4次元超立方体まで図形を旅する Tessa、書いたメロディをオルゴールが奏でる Lilt、惑星を太陽から引き離して1年の長さを確かめる Orbi。ホーム画面に追加してオフラインで遊べます。",
+    eyebrow: "// 娘のアイデアを、ふたりで形に",
+    introBeforeLink:
+      "ここにあるアイデアはすべて娘のものです。アプリがどう動いてどんな手触りであるべきかを彼女が考え、動くまでふたりで一緒に作り上げました。今年作ったどのプロジェクトよりも楽しい時間でした。ここではそのうち5つを紹介します。作業台にはさらに新作が控えています。すべて ",
+    introAfterLink:
+      " にまとめてあります。完全無料・インストール後はオフライン動作。広告もトラッキングもアカウント登録もありません。",
+    openApp: (name) => `${name} を開く`,
+    moreOnBenchBeforeLink: "ほかにも試作中のラボがあります。詳しくは ",
+    moreOnBenchAfterLink: " へ。",
+    howBuiltTitle: "つくり方",
+    howBuiltBody:
+      "5つとも Vite・React・TypeScript の小さなモノレポで共通の設計を採用しています。UI より先にテスト付きのエンジンを書き、静的ファイルで動くハッシュルーティング、オフライン対応の Service Worker、そして英語・日本語・中国語の3言語対応を備えています。データは一切外部に送信せず、写真の読み込みも進捗の保存もすべて端末内で完結します。",
+    apps: [
+      {
+        name: "Huely",
+        tagline: "色の実験室",
+        url: "https://huely.zoeyslab.com",
+        img: "/assets/images/project-huely.svg",
+        blurb:
+          "シアン・マゼンタ・イエロー・ブラックを垂らすと、本物の絵の具のように混ざり合います（マゼンタと黄色で濁らず赤に）。次は電気を消して赤・緑・青の光を重ねると白に。正反対の2つの混色をひとつのエンジンで体験できます。",
+        bullets: [
+          "絵の具と光の2つの世界で挑む58のクエスト（近さでスコア評価）",
+          "世界の文化が名付けた76の色と、それぞれの物語",
+          "自分の写真から端末内だけでカラーパレットを抽出",
+          "集めた色を瓶に保存し、色見本シートとして印刷可能",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Colour science"],
+      },
+      {
+        name: "Ditty",
+        tagline: "モールス信号の実験室",
+        url: "https://ditty.zoeyslab.com",
+        img: "/assets/images/project-ditty.svg",
+        blurb:
+          "短くタップで「トン」、長押しで「ツー」。押した長さのまま線が描かれるので、モールス信号を聞き分ける 1:3 の比率を説明なしに目で理解できます。信号灯の光で送るモードもあります。",
+        bullets: [
+          "実際の習得法と同じコッホ法（Koch 順）のクエスト",
+          "押すと音が鳴り、符号がひと目でわかるアルファベット盤",
+          "ファーンズワース方式：文字速度はそのままに間隔だけ調整",
+          "1838年から今なお交信を続けるアマチュア無線家までの歴史",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Web Audio"],
+      },
+      {
+        name: "Tessa",
+        tagline: "かたちと次元の実験室",
+        url: "https://tessa.zoeyslab.com",
+        img: "/assets/images/project-tessa.svg",
+        blurb:
+          "すべての次元は、ひとつ下の図形を引き伸ばしたものです。点から線、正方形から立方体、さらにもう一度引くと4次元超立方体に。指一本で描いた形を認識・採点し、平面を角柱や角錐に引き上げ、6枚の正方形を折って立方体を作り、立体をスライスして隠れた正六角形を見つけられます。",
+        bullets: [
+          "ハートやしずくを含む16種類の図形を認識・採点",
+          "0次元から4次元までをたどる次元の階段と名前の由来",
+          "立方体の展開図全11種類を見つけて、実際に折って確かめる",
+          "Apple Pencil 対応（筆圧・パームリジェクション・ホバー）",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Geometry"],
+      },
+      {
+        name: "Lilt",
+        tagline: "音楽の実験室",
+        url: "https://zoeyslab.com/music/",
+        img: "/assets/images/project-lilt.svg",
+        blurb:
+          "8つの音と16ステップの紙ロールに点をいくつか打つと、オルゴールがあなたの曲を奏でます。テンポを変えたり、ベル・撥弦・やわらかな雲の音色を選んだり、気に入った曲は引き出しにしまっておけます。レッスンはなし、ただ聴くだけ。",
+        bullets: [
+          "作曲・波形・チューナー・譜読みなど9つの部屋",
+          "写真や PDF から楽譜1ページの記号をすべて読み取り",
+          "56種類の楽器をのぞいて、音の出どころを知る",
+          "バイオリンや三味線のチューニング、自由に書ける五線譜も",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Web Audio"],
+      },
+      {
+        name: "Orbi",
+        tagline: "宇宙の実験室（試作中）",
+        url: "https://zoeyslab.com/space/",
+        img: "/assets/images/project-orbi.svg",
+        blurb:
+          "自分の星を太陽から引き離すと、その1年がどんどん長くなります。すべての惑星が従うケプラーの法則です。水星での年齢を調べたり、月で2メートル近くジャンプしたり、水星の1日がその2年分も続くわけを確かめたり。",
+        bullets: [
+          "軌道・年齢・体重・自転・ハビタブルゾーンなど9つの部屋",
+          "ボイジャー、カッシーニ、パーサヴィアランスなど NASA の探査機15機を追跡",
+          "アンドロメダ銀河など13の銀河からの光をたどる",
+          "すべての惑星での年齢と体重",
+        ],
+        tags: ["TypeScript", "React", "PWA", "Astronomy"],
+      },
+    ],
+  },
+};
+
+const c = contentByLocale[locale];
+
+const collection = {
+  "@type": "CollectionPage",
+  name: "Zoey's Lab",
+  description: c.description,
+  url: abs(localizedPath("/zoeys-lab/", locale)),
+  author: { "@id": PERSON_ID },
+  hasPart: c.apps.map((app) => ({
+    "@type": "SoftwareApplication",
+    name: app.name,
+    url: app.url,
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Any (web browser, installable)",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description: app.blurb,
+    author: { "@id": PERSON_ID },
+  })),
+};
+---
+
+<Base
+  locale={locale}
+  alternates={corePageAlternates("/zoeys-lab/")}
+  head={{ title: c.title, description: c.description, jsonLd: collection }}
+>
+  <Section>
+    <div class="mb-10">
+      <div class="eyebrow">{c.eyebrow}</div>
+      <h1 class="mt-2 text-4xl font-semibold text-ink">
+        Zoey's Lab
+      </h1>
+      <p class="mt-4 max-w-2xl text-lg text-muted">
+        {c.introBeforeLink}<a
+          href="https://zoeyslab.com"
+          class="font-semibold text-accent hover:underline">zoeyslab.com</a>{c.introAfterLink}
+      </p>
+    </div>
+
+    <div class="space-y-6">
+      {
+        c.apps.map((app) => (
+          <article class="rounded-lg border border-line bg-panel p-6">
+            <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+              <img
+                src={app.img}
+                alt={`${app.name} icon`}
+                width="88"
+                height="88"
+                loading="lazy"
+                class="icon-tile h-[88px] w-[88px] flex-none"
+              />
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-baseline gap-x-3">
+                  <h2 class="text-2xl font-semibold text-ink">{app.name}</h2>
+                  <p class="text-muted">{app.tagline}</p>
+                </div>
+
+                <p class="mt-3 text-muted">{app.blurb}</p>
+
+                <ul class="mt-4 list-inside list-disc space-y-1 text-muted">
+                  {app.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+
+                <div class="mt-4">
+                  <Tags items={app.tags} />
+                </div>
+
+                <a
+                  href={app.url}
+                  class="mt-5 inline-flex items-center gap-1 font-semibold text-accent hover:underline"
+                >
+                  {c.openApp(app.name)} <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-10">
+      <p class="mt-4 text-muted">
+        {c.moreOnBenchBeforeLink}<a
+          href="https://zoeyslab.com"
+          class="font-semibold text-accent hover:underline">zoeyslab.com</a>{c.moreOnBenchAfterLink}
+      </p>
+    </div>
+
+    <div class="mt-10 rounded-lg border border-line bg-panel p-6">
+      <h2 class="mb-3 text-xl font-semibold text-ink">{c.howBuiltTitle}</h2>
+      <p class="text-muted">{c.howBuiltBody}</p>
+    </div>
+  </Section>
+</Base>

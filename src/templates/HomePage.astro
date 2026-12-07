@@ -1,0 +1,34 @@
+---
+import { corePageAlternates, type Locale } from "@/i18n/utils";
+import { ui } from "@/i18n/ui";
+import Hero from "@/partials/Hero.astro";
+import { ProjectList } from "@/partials/ProjectList";
+import { RecentPosts } from "@/partials/RecentPosts";
+import { SubscribeForm } from "@/partials/SubscribeForm";
+import Base from "@/templates/Base.astro";
+import { getPostsForLocale, loadAllPosts } from "@/utils/Posts";
+import { personNode, websiteNode } from "@/utils/seo";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props as Props;
+const recentPosts = getPostsForLocale(loadAllPosts(), locale).slice(0, 6);
+const t = ui[locale].home;
+---
+
+<Base
+  locale={locale}
+  alternates={corePageAlternates("/")}
+  head={{
+    title: t.pageTitle,
+    description: t.pageDescription,
+    jsonLd: [websiteNode(locale), personNode()],
+  }}
+>
+  <Hero locale={locale} />
+  <ProjectList locale={locale} />
+  <RecentPosts postList={recentPosts} perColumn={3} locale={locale} />
+  <SubscribeForm locale={locale} />
+</Base>

@@ -1,21 +1,21 @@
 import type { MarkdownInstance } from 'astro';
 
+import type { Locale } from '@/i18n/utils';
 import type { IFrontmatter } from './types/IFrontMatter';
 import { BlogCard } from './BlogCard';
 
 type IRecentPostsProps = {
   postList: MarkdownInstance<IFrontmatter>[];
-  perColumn: number;
+  perColumn?: number;
+  locale?: Locale;
 };
 
-const BlogGallery = (props: IRecentPostsProps) => (
-  < div className={`grid grid-cols-1 gap-6 md:grid-cols-3`}>
-    {
-      props.postList.map((elt) => (
-        <BlogCard key={elt.url} instance={elt} />
-      ))
-    }
-  </div >
+const BlogGallery = ({ postList, locale = 'en' }: IRecentPostsProps) => (
+  <div className="flex flex-col space-y-10 sm:space-y-12">
+    {postList.map((elt) => (
+      <BlogCard key={elt.url} instance={elt} locale={locale} />
+    ))}
+  </div>
 );
 
 export { BlogGallery };

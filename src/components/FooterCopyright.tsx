@@ -1,28 +1,17 @@
 type IFooterCopyrightProps = {
-    site_name: string;
+  site_name: string;
 };
 
 const FooterCopyright = (props: IFooterCopyrightProps) => (
-    <div className="text-sm text-muted">
-        © {new Date().getFullYear()}{' '}
-        <a
-            className="text-accent hover:underline"
-            href={`https://${props.site_name}`}
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            {props.site_name}
-        </a>
-        {' '}· Managed by{' '}
-        <a
-            className="text-accent hover:underline"
-            href="https://shiorix.com"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            ShioriX
-        </a>
-    </div>
+  <p className="text-sm text-ink">
+    © {new Date().getFullYear()}{' '}
+    <a
+      className="hover:underline hover:underline-offset-2"
+      href={`https://${props.site_name}`}
+    >
+      {props.site_name}
+    </a>
+  </p>
 );
 
 export { FooterCopyright };

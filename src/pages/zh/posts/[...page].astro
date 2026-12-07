@@ -1,0 +1,22 @@
+---
+import type { FrontmatterPage } from "@/components";
+import BlogIndexPage from "@/templates/BlogIndexPage.astro";
+import { getPostsForLocale, loadAllPosts } from "@/utils/Posts";
+
+type GetStaticPaths = {
+  paginate: any;
+};
+
+export async function getStaticPaths({ paginate }: GetStaticPaths) {
+  const posts = getPostsForLocale(loadAllPosts(), "zh");
+  return paginate(posts, { pageSize: 12 });
+}
+
+interface Props {
+  page: FrontmatterPage;
+}
+
+const { page } = Astro.props as Props;
+---
+
+<BlogIndexPage page={page} locale="zh" />

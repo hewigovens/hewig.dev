@@ -1,41 +1,44 @@
-import { Tags } from './Tags';
+import type { Locale } from '@/i18n/utils';
+import { ui } from '@/i18n/ui';
 
 type IProjectProps = {
-  img: {
+  img?: {
     src: string;
     alt: string;
-    /** Edge-to-edge artwork reads larger than the rest, so draw it smaller. */
     compact?: boolean;
   };
   name: string;
   description: string;
   link: string;
-  tags: string[];
+  tags?: string[];
+  locale?: Locale;
 };
 
-const Project = (props: IProjectProps) => (
-  <div className="flex flex-col items-center gap-x-8 gap-y-4 rounded-xl border border-line bg-panel p-4 transition-colors hover:border-accent/40 md:flex-row">
-    <a className="flex h-36 w-36 shrink-0 items-center justify-center" href={props.link}>
-      <img
-        className={`icon-tile ${props.img.compact ? 'h-[120px] w-[120px]' : 'h-36 w-36'}`}
-        src={props.img.src}
-        alt={props.img.alt}
-        loading="lazy"
-      />
-    </a>
-
-    <div className="w-full min-w-0">
-      <a className="text-xl font-semibold text-ink hover:text-accent" href={props.link}>
-        {props.name}
-      </a>
-
-      <div className="mt-1">
-        <Tags items={props.tags} />
+const Project = ({ name, description, link, locale = 'en' }: IProjectProps) => (
+  <a
+    className="group flex items-start justify-between gap-8"
+    href={link}
+  >
+    <div className="grow">
+      <h3 className="font-serif text-xl font-medium leading-tight text-ink group-hover:underline group-hover:decoration-dashed group-hover:decoration-1 group-hover:underline-offset-4 sm:text-2xl">
+        {name}
+      </h3>
+      <div className="mt-1 text-sm leading-normal text-ink/80">
+        {description}
       </div>
-
-      <p className="mt-3 text-muted">{props.description}</p>
     </div>
-  </div>
+
+    <div className="hidden shrink-0 items-center gap-1 font-serif italic text-ink opacity-0 transition group-hover:opacity-100 sm:inline-flex">
+      <span>{ui[locale].recentWork.viewProject}</span>
+      <svg
+        viewBox="0 0 24 24"
+        className="h-4 w-4 fill-current"
+        aria-hidden="true"
+      >
+        <path d="M4.286 12c0-0.533 0.432-0.964 0.964-0.964h11.172l-4.14-4.138a0.964 0.964 0 0 1 1.365-1.365l5.785 5.785a0.964 0.964 0 0 1 0 1.365l-5.785 5.785a0.964 0.964 0 0 1-1.365-1.365l4.14-4.138H5.25A0.964 0.964 0 0 1 4.286 12z" />
+      </svg>
+    </div>
+  </a>
 );
 
 export { Project };

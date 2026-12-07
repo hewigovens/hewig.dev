@@ -1,5 +1,14 @@
 ---
 import '@/styles/global.css';
+import {
+  getLocaleFromPathname,
+  LOCALE_META,
+  LOCALES,
+  localizedRssPath,
+  normalizeLocale,
+  type Locale,
+} from '@/i18n/utils';
+import { ui } from '@/i18n/ui';
 import { Footer } from '@/partials/Footer';
 import { Navbar } from '@/partials/Navbar';
 import { AppConfig } from '@/utils/AppConfig';
@@ -12,7 +21,7 @@ export interface Props {
     image?: string;
     imageAlt?: string;
     type?: 'website' | 'article' | 'profile';
-    /** OG locale, e.g. 'en_US' or 'ja_JP'. */
+    /** OG locale, e.g. 'en_US', 'zh_CN', 'zh_TW', or 'ja_JP'. */
     locale?: string;
     /** ISO date for og:type=article. */
     publishedTime?: string;
@@ -21,18 +30,26 @@ export interface Props {
     /** One JSON-LD object or an array of them. @context is added automatically. */
     jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   };
-  /** Document language. Defaults to 'en'; pass 'ja' for Japanese pages. */
+  /** Document language override (legacy prop; prefer `locale`). */
   lang?: string;
+  /** Site locale ('en' | 'zh' | 'zh-hant' | 'ja'). Defaults to pathname-inferred locale. */
+  locale?: Locale;
+  /** Map of available localized paths for hreflang tags and the navbar switcher. */
+  alternates?: Partial<Record<Locale, string>>;
 }
 
-const { head, lang = 'en' } = Astro.props as Props;
+const { head, lang, locale: localeProp, alternates } = Astro.props as Props;
+const activeLocale: Locale =
+  localeProp ?? (lang ? normalizeLocale(lang) : getLocaleFromPathname(Astro.url.pathname));
+const htmlLang = lang ?? LOCALE_META[activeLocale].htmlLang;
+
 const {
   title,
   description,
   image = AppConfig.og_image,
-  imageAlt = AppConfig.title,
+  imageAlt = ui[activeLocale].siteTitle,
   type = 'website',
-  locale = 'en_US',
+  locale = LOCALE_META[activeLocale].ogLocale,
   publishedTime,
   noindex = false,
   jsonLd,
@@ -49,9 +66,24 @@ const twitterHandle = `@${AppConfig.social.twitter.split('/').filter(Boolean).po
 const jsonLdNodes = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const withContext = (node: Record<string, unknown>) =>
   node['@context'] ? node : { '@context': 'https://schema.org', ...node };
+
+const alternateEntries = alternates
+  ? LOCALES.filter((l) => Boolean(alternates[l])).map((l) => ({
+      locale: l,
+      htmlLang: LOCALE_META[l].htmlLang,
+      ogLocale: LOCALE_META[l].ogLocale,
+      href: new URL(alternates[l]!, site).href,
+    }))
+  : [];
+
+const xDefaultHref = alternates
+  ? new URL(alternates.en ?? alternates[activeLocale] ?? Astro.url.pathname, site).href
+  : undefined;
+
+const rssHref = localizedRssPath(activeLocale);
 ---
 
-<html lang={lang}>
+<html lang={htmlLang}>
   <head>
     <meta charset='UTF-8' />
     <meta name='viewport' content='width=device-width, initial-scale=1.0' />
@@ -70,14 +102,56 @@ const withContext = (node: Record<string, unknown>) =>
     <meta name='author' content={AppConfig.name} />
     {noindex && <meta name='robots' content='noindex, nofollow' />}
     <link rel='canonical' href={canonical} />
-    <meta name='theme-color' content='#fbfcfe' media='(prefers-color-scheme: light)' />
-    <meta name='theme-color' content='#080b14' media='(prefers-color-scheme: dark)' />
+    {alternateEntries.map((alt) => (
+      <link rel='alternate' hreflang={alt.htmlLang} href={alt.href} />
+    ))}
+    {xDefaultHref && alternateEntries.length > 1 && (
+      <link rel='alternate' hreflang='x-default' href={xDefaultHref} />
+    )}
+    {/*
+      On an English page that has translations, send readers to their language
+      before paint: the language they picked in the menu ('hewig-lang'), else the
+      first of the browser's preferred languages we support. Only English pages
+      redirect, so explicit /zh/, /zh-hant/ and /ja/ URLs (and crawlers indexing
+      them) stay put, and picking English in the menu stops redirects for good.
+    */}
+    {activeLocale === 'en' && alternateEntries.length > 1 && (
+      <script is:inline>
+        (function () {
+          try {
+            if (/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return;
+            var saved = localStorage.getItem('hewig-lang');
+            var hreflangFor = { en: 'en', zh: 'zh-CN', 'zh-hant': 'zh-Hant', ja: 'ja' };
+            var langs = navigator.languages && navigator.languages.length
+              ? navigator.languages
+              : [navigator.language || 'en'];
+            var target = saved ? hreflangFor[saved] || 'en' : null;
+            for (var i = 0; i < langs.length && !target; i++) {
+              var l = String(langs[i]).toLowerCase();
+              if (/^zh-(hant|tw|hk|mo)\b/.test(l)) target = 'zh-Hant';
+              else if (/^zh\b/.test(l)) target = 'zh-CN';
+              else if (/^ja\b/.test(l)) target = 'ja';
+              else if (/^en\b/.test(l)) target = 'en';
+            }
+            if (!target || target === 'en') return;
+            var link = document.querySelector('link[rel="alternate"][hreflang="' + target + '"]');
+            if (!link) return;
+            var dest = new URL(link.getAttribute('href'), location.href);
+            if (dest.pathname !== location.pathname) {
+              location.replace(dest.pathname + location.search + location.hash);
+            }
+          } catch (e) {}
+        })();
+      </script>
+    )}
+    <meta name='theme-color' content='#f2f1ec' media='(prefers-color-scheme: light)' />
+    <meta name='theme-color' content='#171717' media='(prefers-color-scheme: dark)' />
 
     <link rel='preconnect' href='https://fonts.googleapis.com' />
     <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
     <link
       rel='stylesheet'
-      href='https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;700&display=swap'
+      href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap'
     />
 
     <!-- Open Graph -->
@@ -87,6 +161,11 @@ const withContext = (node: Record<string, unknown>) =>
     <meta property='og:description' content={description} />
     <meta property='og:url' content={canonical} />
     <meta property='og:locale' content={locale} />
+    {alternateEntries
+      .filter((alt) => alt.ogLocale !== locale)
+      .map((alt) => (
+        <meta property='og:locale:alternate' content={alt.ogLocale} />
+      ))}
     <meta property='og:image' content={ogImage} />
     {isDefaultCard && <meta property='og:image:width' content='1200' />}
     {isDefaultCard && <meta property='og:image:height' content='630' />}
@@ -105,7 +184,7 @@ const withContext = (node: Record<string, unknown>) =>
     <meta name='twitter:image' content={ogImage} />
     <meta name='twitter:image:alt' content={imageAlt} />
 
-    <link rel='alternate' type='application/rss+xml' title={AppConfig.title} href='/rss.xml' />
+    <link rel='alternate' type='application/rss+xml' title={ui[activeLocale].siteTitle} href={rssHref} />
     <link rel='icon' type='image/svg+xml' href='/icon.svg' />
     <link rel='icon' type='image/x-icon' href='/favicon.ico' />
     <link rel='apple-touch-icon' href='/apple-touch-icon.png' />
@@ -116,16 +195,18 @@ const withContext = (node: Record<string, unknown>) =>
 
     <slot name='head' />
   </head>
-  <body>
-    <Navbar />
+  <body class='bg-bg text-ink antialiased'>
+    <div class='flex min-h-screen flex-col px-4 md:px-8'>
+      <Navbar locale={activeLocale} currentPath={Astro.url.pathname} alternates={alternates} />
 
-    <main>
-      <slot></slot>
-    </main>
+      <main class='mx-auto w-full max-w-3xl grow'>
+        <slot></slot>
+      </main>
 
-    <Footer />
+      <Footer locale={activeLocale} />
+    </div>
 
-    {/* Theme toggle: buttons render as static HTML, wired here (no React hydration). */}
+    {/* Theme toggle & language picker: static HTML wired here (no React hydration). */}
     <script is:inline>
       (function () {
         window.toggleTheme = function () {
@@ -136,6 +217,47 @@ const withContext = (node: Record<string, unknown>) =>
         };
         document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
           btn.addEventListener('click', window.toggleTheme);
+        });
+
+        // Without a saved choice, keep following the OS as it switches light/dark.
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        systemDark.addEventListener('change', function (e) {
+          try { if (localStorage.getItem('hewig-theme')) return; } catch (err) {}
+          document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+        });
+
+        // An explicit language pick (navbar menu or a post's translation links)
+        // wins over browser-language detection from now on.
+        document.querySelectorAll('a[data-locale]').forEach(function (a) {
+          a.addEventListener('click', function () {
+            try { localStorage.setItem('hewig-lang', a.getAttribute('data-locale')); } catch (err) {}
+          });
+        });
+
+        document.querySelectorAll('[data-lang-picker]').forEach(function (picker) {
+          var btn = picker.querySelector('[data-lang-toggle]');
+          var menu = picker.querySelector('[data-lang-menu]');
+          if (!btn || !menu) return;
+
+          var close = function () {
+            menu.hidden = true;
+            btn.setAttribute('aria-expanded', 'false');
+          };
+
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var nextOpen = menu.hidden;
+            menu.hidden = !nextOpen;
+            btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+          });
+
+          document.addEventListener('click', function (e) {
+            if (!picker.contains(e.target)) close();
+          });
+
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') close();
+          });
         });
       })();
     </script>

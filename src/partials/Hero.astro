@@ -1,0 +1,66 @@
+---
+import type { MarkdownInstance } from "astro";
+import { Section } from "@/components";
+import { localizedPath, type Locale } from "@/i18n/utils";
+import { ui } from "@/i18n/ui";
+import { AppConfig } from "@/utils/AppConfig";
+
+type HeroFrontmatter = {
+  name?: string;
+  tagline?: string;
+};
+
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props as Props;
+const t = ui[locale].hero;
+
+const heroDocs = import.meta.glob<MarkdownInstance<HeroFrontmatter>>(
+  "/src/data/hero/*.md",
+  { eager: true }
+);
+const doc =
+  heroDocs[`/src/data/hero/${locale}.md`] ?? heroDocs["/src/data/hero/en.md"];
+const { Content, frontmatter } = doc!;
+const displayName = frontmatter.name ?? AppConfig.author;
+const tagline = frontmatter.tagline ?? "rust · native apps · ai agents";
+---
+
+<Section>
+  <div class="flex flex-col gap-8">
+    <header class="flex items-center gap-4">
+      <div class="shrink-0">
+        <img
+          class="aspect-square w-16 rounded-full object-cover sm:w-20"
+          src="/assets/images/avatar.png"
+          alt={t.avatarAlt}
+          width="80"
+          height="80"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="grow">
+        <h1 class="font-serif text-2xl font-medium leading-tight text-ink sm:text-3xl">
+          {displayName}
+        </h1>
+        <p class="text-sm leading-tight text-muted">{tagline}</p>
+      </div>
+    </header>
+
+    <div class="prose max-w-none dark:prose-invert sm:prose-lg">
+      <Content />
+    </div>
+
+    <div class="flex flex-wrap gap-4">
+      <a class="btn btn-outline" href={`mailto:${AppConfig.social.email}`}>
+        {t.getInTouch}
+      </a>
+      <a class="btn btn-outline" href={localizedPath("/projects/", locale)}>
+        {t.viewProjects}
+      </a>
+    </div>
+  </div>
+</Section>

@@ -1,3 +1,5 @@
+import { LOCALE_META, localizedPath, type Locale } from '@/i18n/utils';
+import { ui } from '@/i18n/ui';
 import { AppConfig } from './AppConfig';
 
 /**
@@ -25,7 +27,7 @@ export const personNode = () => ({
   jobTitle: AppConfig.jobTitle,
   image: abs('/assets/images/avatar.png'),
   description:
-    'Tokyo-based software engineer and blockchain developer; former core engineer at Trust Wallet.',
+    'Tokyo-based software engineer; former core engineer on a leading mobile wallet and blockchain ecosystem.',
   knowsAbout: [
     'Blockchain',
     'Cryptocurrency wallets',
@@ -44,13 +46,13 @@ export const personNode = () => ({
 });
 
 /** The site-level WebSite node, published by the Person. */
-export const websiteNode = () => ({
+export const websiteNode = (locale: Locale = 'en') => ({
   '@type': 'WebSite',
   '@id': WEBSITE_ID,
-  name: AppConfig.title,
-  url: `${SITE_URL}/`,
-  description: AppConfig.description,
-  inLanguage: 'en',
+  name: ui[locale].siteTitle,
+  url: abs(localizedPath('/', locale)),
+  description: ui[locale].siteDescription,
+  inLanguage: LOCALE_META[locale].htmlLang,
   publisher: { '@id': PERSON_ID },
 });
 

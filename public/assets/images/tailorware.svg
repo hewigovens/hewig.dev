@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1020" />
+      <stop offset="55%" stop-color="#111933" />
+      <stop offset="100%" stop-color="#090d18" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+      <stop offset="60%" stop-color="#6366f1" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#0b1020" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accent" x1="360" y1="220" x2="840" y2="580" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)" />
+  <rect width="1200" height="800" fill="url(#grid)" />
+  <rect width="1200" height="800" fill="url(#glow)" />
+
+  <!-- Blueprint guide lines -->
+  <g stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="6 6">
+    <line x1="200" y1="400" x2="1000" y2="400" />
+    <line x1="600" y1="120" x2="600" y2="680" />
+    <circle cx="600" cy="400" r="240" />
+  </g>
+
+  <!-- Isometric layered 3D-printed bespoke block -->
+  <g transform="translate(600, 405)">
+    <!-- Base platform -->
+    <polygon points="0,-160 190,-50 0,60 -190,-50" fill="#1e293b" fill-opacity="0.45" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5" />
+    <!-- Extruded layers (3D printing slices) -->
+    <g stroke="url(#accent)" stroke-width="2" fill="none">
+      <polygon points="0,-135 155,-45 0,45 -155,-45" opacity="0.28" />
+      <polygon points="0,-115 155,-25 0,65 -155,-25" opacity="0.38" />
+      <polygon points="0,-95 155,-5 0,85 -155,-5" opacity="0.5" />
+      <polygon points="0,-75 155,15 0,105 -155,15" opacity="0.65" />
+      <polygon points="0,-55 155,35 0,125 -155,35" opacity="0.82" />
+      <polygon points="0,-35 155,55 0,145 -155,55" opacity="1" fill="#0f172a" fill-opacity="0.55" />
+    </g>
+    <!-- Tailored cutout / notch detail -->
+    <polygon points="0,-15 80,32 0,78 -80,32" fill="#38bdf8" fill-opacity="0.16" stroke="#7dd3fc" stroke-width="2" />
+    <line x1="0" y1="-15" x2="0" y2="78" stroke="#7dd3fc" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 4" />
+
+    <!-- Measurement ticks -->
+    <g stroke="#94a3b8" stroke-opacity="0.55" stroke-width="1.2">
+      <line x1="-195" y1="-50" x2="-215" y2="-50" />
+      <line x1="195" y1="-50" x2="215" y2="-50" />
+      <line x1="-165" y1="55" x2="-185" y2="55" />
+      <line x1="165" y1="55" x2="185" y2="55" />
+    </g>
+  </g>
+
+  <!-- Minimal corner telemetry -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#94a3b8" opacity="0.7">
+    <text x="64" y="84">// TAILORWARE</text>
+    <text x="64" y="736">BESPOKE · MALLEABLE · SOFTWARE FOR ONE</text>
+    <text x="1136" y="84" text-anchor="end">LAYER 06 / 06</text>
+    <text x="1136" y="736" text-anchor="end">SCALE 1:1</text>
+  </g>
+</svg>

@@ -11,20 +11,29 @@ import robotsTxt from 'astro-robots-txt';
 // Scan blog frontmatter once at config load so the sitemap can drop draft
 // slugs and stamp accurate <lastmod> dates without a separate data source.
 function scanPosts() {
-  const dir = fileURLToPath(new URL('./src/pages/posts', import.meta.url));
+  const roots = [
+    { rel: './src/pages/posts', urlPrefix: '/posts' },
+    { rel: './src/pages/zh/posts', urlPrefix: '/zh/posts' },
+    { rel: './src/pages/zh-hant/posts', urlPrefix: '/zh-hant/posts' },
+    { rel: './src/pages/ja/posts', urlPrefix: '/ja/posts' },
+  ];
   /** @type {Record<string, { draft: boolean, lastmod?: string }>} */
   const meta = {};
-  for (const file of fs.readdirSync(dir)) {
-    if (!file.endsWith('.md')) continue;
-    const src = fs.readFileSync(path.join(dir, file), 'utf8');
-    const fm = src.split('---')[1] ?? '';
-    const draft = /\bdraft:\s*true\b/.test(fm);
-    const dateMatch = fm.match(/\bpubDate:\s*['"]?([0-9T:.+Z-]+)/);
-    const slug = file.replace(/\.md$/, '');
-    meta[`/posts/${slug}/`] = {
-      draft,
-      lastmod: dateMatch ? new Date(dateMatch[1]).toISOString() : undefined,
-    };
+  for (const { rel, urlPrefix } of roots) {
+    const dir = fileURLToPath(new URL(rel, import.meta.url));
+    if (!fs.existsSync(dir)) continue;
+    for (const file of fs.readdirSync(dir)) {
+      if (!file.endsWith('.md')) continue;
+      const src = fs.readFileSync(path.join(dir, file), 'utf8');
+      const fm = src.split('---')[1] ?? '';
+      const draft = /\bdraft:\s*true\b/.test(fm);
+      const dateMatch = fm.match(/\bpubDate:\s*['"]?([0-9T:.+Z-]+)/);
+      const slug = file.replace(/\.md$/, '');
+      meta[`${urlPrefix}/${slug}/`] = {
+        draft,
+        lastmod: dateMatch ? new Date(dateMatch[1]).toISOString() : undefined,
+      };
+    }
   }
   return meta;
 }
@@ -36,6 +45,13 @@ export default defineConfig({
   // base: '.', // Set a path prefix.
   site: 'https://hewig.dev/', // Use to generate your sitemap and canonical URLs in your final build.
   trailingSlash: 'always', // Use to always append '/' at end of url
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'zh', 'zh-hant', 'ja'],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   // Compression drops the line break between text and an inline tag, which
   // joins words like "like<a>" on hand-wrapped pages.
   compressHTML: false,
@@ -58,13 +74,17 @@ export default defineConfig({
         const meta = postMeta[pathname];
         if (meta?.lastmod) item.lastmod = meta.lastmod;
 
-        if (pathname === '/') {
+        const isHome = /^\/((zh|zh-hant|ja)\/)?$/.test(pathname);
+        const isPost = /^(\/(zh|zh-hant|ja))?\/posts\/.+/.test(pathname);
+        const isProject = /^(\/(zh|zh-hant|ja))?\/projects\//.test(pathname);
+
+        if (isHome) {
           item.priority = 1.0;
           item.changefreq = 'weekly';
-        } else if (pathname.startsWith('/posts/') && pathname !== '/posts/') {
+        } else if (isPost) {
           item.priority = 0.7;
           item.changefreq = 'monthly';
-        } else if (pathname.startsWith('/projects/')) {
+        } else if (isProject) {
           item.priority = 0.8;
           item.changefreq = 'monthly';
         } else {

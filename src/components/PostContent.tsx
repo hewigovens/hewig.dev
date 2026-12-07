@@ -8,20 +8,8 @@ type IPostContentProps = {
 };
 
 const PostContent = (props: IPostContentProps) => (
-  <div className="mx-auto mt-5 max-w-prose">
-    <div className="aspect-w-3 aspect-h-2">
-      <img
-        className="h-full w-full rounded-lg object-cover object-center"
-        src={props.content.imgSrc}
-        alt={props.content.imgAlt}
-        loading="eager"
-        fetchPriority="high"
-      />
-    </div>
-
-    <div className="prose mt-8 dark:prose-invert prose-img:rounded-lg prose-a:text-accent">
-      {props.children}
-    </div>
+  <div className="prose max-w-none dark:prose-invert sm:prose-lg">
+    {props.children}
   </div>
 );
 

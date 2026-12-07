@@ -1,30 +1,39 @@
 import type { ReactNode } from 'react';
 import { AppConfig } from '@/utils/AppConfig';
+
 type INewsletterProps = {
   title: ReactNode;
   description: ReactNode;
+  emailLabel?: string;
+  subscribeLabel?: string;
 };
 
 const Newsletter = (props: INewsletterProps) => (
-  <div className="flex flex-col items-center justify-between gap-6 rounded-2xl border border-line bg-panel p-8 sm:flex-row">
-    <div className="sm:w-7/12">
-      <div className="text-3xl font-semibold text-ink">{props.title}</div>
+  <div className="flex flex-col items-center gap-2 border border-dashed border-ink px-8 py-12 text-center sm:px-12 sm:py-16">
+    <h2 className="w-full max-w-xl font-serif text-2xl font-medium leading-tight text-ink sm:text-4xl">
+      {props.title}
+    </h2>
 
-      <p className="mt-3 text-muted">{props.description}</p>
-    </div>
+    <p className="w-full max-w-xl text-sm leading-normal text-ink/85">
+      {props.description}
+    </p>
 
-    <div className="w-full sm:w-5/12">
-      <form action={AppConfig.social.newsletter} target="_blank" className="flex rounded-xl border border-line bg-bg px-4 py-2 transition-colors focus-within:border-accent">
-        <input className="w-full appearance-none bg-transparent text-ink placeholder:text-muted focus:outline-none" aria-label="Email address" placeholder="you@example.com" />
+    <form
+      action={AppConfig.social.newsletter}
+      target="_blank"
+      className="mt-6 flex w-full max-w-xl flex-col gap-3.5 sm:flex-row"
+    >
+      <input
+        type="email"
+        className="h-9 w-full rounded-full border border-ink bg-transparent px-5 py-2 text-sm text-ink placeholder:text-ink/60 focus:outline-none"
+        aria-label={props.emailLabel ?? 'Email address'}
+        placeholder="name@example.com"
+      />
 
-        <button
-          className="btn btn-primary ml-2 shrink-0 rounded-md px-4 py-1 text-sm"
-          type="submit"
-        >
-          Subscribe
-        </button>
-      </form>
-    </div>
+      <button className="btn btn-outline h-9 w-full shrink-0 sm:w-auto" type="submit">
+        {props.subscribeLabel ?? 'Subscribe'}
+      </button>
+    </form>
   </div>
 );
 
