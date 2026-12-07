@@ -99,6 +99,7 @@ const Navbar = ({ locale = 'en', currentPath = '/', alternates }: INavbarProps) 
                     key={loc}
                     href={href}
                     role="menuitem"
+                    data-locale={loc}
                     hrefLang={LOCALE_META[loc].htmlLang}
                     aria-current={active ? 'page' : undefined}
                     className={

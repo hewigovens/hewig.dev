@@ -108,6 +108,42 @@ const rssHref = localizedRssPath(activeLocale);
     {xDefaultHref && alternateEntries.length > 1 && (
       <link rel='alternate' hreflang='x-default' href={xDefaultHref} />
     )}
+    {/*
+      On an English page that has translations, send readers to their language
+      before paint: the language they picked in the menu ('hewig-lang'), else the
+      first of the browser's preferred languages we support. Only English pages
+      redirect, so explicit /zh/, /zh-hant/ and /ja/ URLs (and crawlers indexing
+      them) stay put, and picking English in the menu stops redirects for good.
+    */}
+    {activeLocale === 'en' && alternateEntries.length > 1 && (
+      <script is:inline>
+        (function () {
+          try {
+            if (/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return;
+            var saved = localStorage.getItem('hewig-lang');
+            var hreflangFor = { en: 'en', zh: 'zh-CN', 'zh-hant': 'zh-Hant', ja: 'ja' };
+            var langs = navigator.languages && navigator.languages.length
+              ? navigator.languages
+              : [navigator.language || 'en'];
+            var target = saved ? hreflangFor[saved] || 'en' : null;
+            for (var i = 0; i < langs.length && !target; i++) {
+              var l = String(langs[i]).toLowerCase();
+              if (/^zh-(hant|tw|hk|mo)\b/.test(l)) target = 'zh-Hant';
+              else if (/^zh\b/.test(l)) target = 'zh-CN';
+              else if (/^ja\b/.test(l)) target = 'ja';
+              else if (/^en\b/.test(l)) target = 'en';
+            }
+            if (!target || target === 'en') return;
+            var link = document.querySelector('link[rel="alternate"][hreflang="' + target + '"]');
+            if (!link) return;
+            var dest = new URL(link.getAttribute('href'), location.href);
+            if (dest.pathname !== location.pathname) {
+              location.replace(dest.pathname + location.search + location.hash);
+            }
+          } catch (e) {}
+        })();
+      </script>
+    )}
     <meta name='theme-color' content='#f2f1ec' media='(prefers-color-scheme: light)' />
     <meta name='theme-color' content='#171717' media='(prefers-color-scheme: dark)' />
 
@@ -181,6 +217,20 @@ const rssHref = localizedRssPath(activeLocale);
         };
         document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
           btn.addEventListener('click', window.toggleTheme);
+        });
+
+        // Without a saved choice, keep following the OS as it switches light/dark.
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        systemDark.addEventListener('change', function (e) {
+          try { if (localStorage.getItem('hewig-theme')) return; } catch (err) {}
+          document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+        });
+
+        // An explicit language pick wins over browser-language detection from now on.
+        document.querySelectorAll('[data-lang-menu] a[data-locale]').forEach(function (a) {
+          a.addEventListener('click', function () {
+            try { localStorage.setItem('hewig-lang', a.getAttribute('data-locale')); } catch (err) {}
+          });
         });
 
         document.querySelectorAll('[data-lang-picker]').forEach(function (picker) {
