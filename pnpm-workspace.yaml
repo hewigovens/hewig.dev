@@ -18,7 +18,10 @@ overrides:
   phin@<3.7.1: '>=3.7.1'
   source-map-js: '>=1.2.2'
   http-cache-semantics: '>=4.3.0'
-  postcss-selector-parser: '>=7.1.6'
+  postcss-selector-parser: '>=7.1.8 <8'
+  # SVGO 4.1 uses css-select 6, whose domutils 3 dependency has no patched release.
+  'svgo@4.1.0>css-select': '7.0.0'
+  'css-select@7>domutils': '>=4.1.0 <5'
 
 ignoredBuiltDependencies:
   - esbuild
