@@ -21,6 +21,8 @@ overrides:
   postcss-selector-parser: '>=7.1.8 <8'
   # SVGO 4.1 uses css-select 6, whose domutils 3 dependency has no patched release.
   'svgo@4.1.0>css-select': '7.0.0'
+  'svgo@4.1.0>css-what': '8.1.0'
+  'css-select@7>css-what': '>=8.1.0 <9'
   'css-select@7>domutils': '>=4.1.0 <5'
 
 ignoredBuiltDependencies:
