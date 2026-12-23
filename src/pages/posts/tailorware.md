@@ -3,6 +3,8 @@ layout: '@/templates/BasePost.astro'
 title: 'Tailorware and Meta-Subscriptions: Software’s 3D Printing Moment'
 description: 'From building JayJay, Control Room, and Kaisen for myself to cancelling subscriptions I had renewed for years: as the marginal cost of writing code approaches zero, software is becoming made to measure.'
 pubDate: 2026-12-04T00:00:00Z
+updatedDate: 2026-12-23T00:00:00Z
+updateNote: 'Added RevenueCat CEO Jacob Eiting’s “Stop Selling Software” perspective on app economics and non-code moats, plus tailorware.dev as a real-world example of managed custom software for small businesses.'
 imgSrc: '/assets/images/tailorware.webp'
 imgAlt: 'Tailorware blueprint and layered 3D-printed geometry illustration'
 draft: false
@@ -82,6 +84,8 @@ Even genuinely great, beloved apps are caught in a **two-sided squeeze**. Take P
 
 On top of that comes **supply explosion — and the fact that free options are genuinely good now**. When coding agents compress the time to build a polished native app from a year to a month, every promising niche gets crowded overnight. Look at the hot niche of controlling a Mac from an iPhone or iPad: the UTM team just launched [Marionette](https://x.com/UTMapp/status/2129359820654563531), 100% free and open source, with no ads and no subscriptions, and native support for iPhone, iPad, and even iPhone Duo. Meanwhile, an indie developer building a remote-desktop app (Ferry) as a layoff backup plan found competitors popping up one after another within a single month, while he worked a day job and built at night. He ended up [posting](https://x.com/ostreamsb/status/2129730872421298446) to ask whether he should just open-source it. Even for a genuinely well-crafted paid app like [Yosei](https://yosei.app), I still held off on buying it for a simple reason: the free, open-source options are already very good.
 
+RevenueCat CEO Jacob Eiting echoed the same trend from platform-level data in [*Stop Selling Software*](https://x.com/jeiting/status/2135076783011815555): app supply is surging while consumer spending on apps grows only modestly, driving down average spending per app. His conclusion is blunt — pure software pricing power is heading toward zero, and most of whatever margin remains will go to inference providers.
+
 Underneath all of this is an uncomfortable shift: **relative to everyday users, a developer's technical edge is shrinking into a mere information gap**. As vibe coding gets easier, non-engineers can increasingly cobble together simple utilities after a weekend of experimenting. The old dividend of simply "knowing how to code" is running out.
 
 ## When Code Gets Cheap, Where Does the Money Go?
@@ -92,12 +96,14 @@ When code is no longer scarce and the information gap is gone, people do not sto
 2. **The taste gap**: Distilling a messy problem into a calm, sharp, intuitive interface is still surprisingly hard to prompt your way into by accident. Good taste remains scarce.
 3. **The trust tax (accountability & SLA)**: When core data, money, or business-critical operations are on the line, customers are buying the guarantee that someone will stand behind it when things break and keep maintaining it for the next five years. They are never just buying a few thousand lines of code.
 
+Eiting reaches a similar conclusion through Hamilton Helmer's *7 Powers*: software drops into the background as a delivery layer, while durable pricing power comes from network effects, brand, longitudinal usage lock-in, cornered resources (such as [Pickup Music](https://www.pickupmusic.com/)'s pedagogy and community, or [ATC](https://www.atc.com/)'s nationwide antenna network capturing proprietary air-traffic audio and ADS-B feeds), and a growth engine competitors cannot copy. He leaves founders with a simple test: imagine every competitor already has your source code — what is your plan then?
+
 Following the 3D printing supply chain gives a clearer map of where indie monetization actually holds up:
 
 - **Move down the stack (sell precision parts and managed infrastructure)**: Stop fighting over the front-end UI and fall back to **Headless SaaS, cloud hosting, or core APIs** — high-reliability engines, proprietary data, compliance, or infrastructure that AI cannot casually slap together. The UI on top is free, even open to users' own mods; the precision parts underneath are billed by usage. A striking real-time example: the team behind TablePlus just [made VMPal completely free](https://vmpal.com/blog/why-vmpal-is-free), even after passing $100k in revenue in its first two months on the classic perpetual-license model. They walked away from charging individuals for the desktop app itself, shifting monetization to cloud fleet management (VMPal Fleet) and enterprise support instead. It is about the most direct illustration of this you could ask for right now.
 - **Move up the stack (sell blueprints and tailoring)**:
   - Sell high-taste **80% starting points and blueprints** that save users the painful 0-to-80 design work so they only need to adapt the last 20%.
-  - Or become a **digital tailor** — using AI to bring custom delivery costs down far enough to take on the real but tiny customization jobs of small businesses that traditional agencies used to turn down because the budgets were too low.
+  - Or become a **digital tailor** — using AI to bring custom delivery costs down far enough to take on the real but tiny customization jobs of small businesses that traditional agencies used to turn down because the budgets were too low. After publishing this post, I came across a one-person consultancy in Houston that happens to share the exact name: [Tailorware](https://tailorware.dev), run by Drake Delozier. It builds business applications, workflow automation, and AI integrations for small businesses, and handles hosting, monitoring, and upkeep end to end. Its ownership split says a lot: Tailorware keeps the source code, while the client owns their business data and can export it whenever they need. Small teams do not want a codebase to maintain; they are paying for "you run the business, I run the software" — the energy tax and trust tax put into practice.
 - **Rethink sponsorship**: Tip jars that run purely on goodwill mostly do not work anymore. Sustainable sponsorship has to be an explicit **value exchange** — B2B sponsorships (DevRel visibility or open-source supply-chain insurance), **Sponsorware** (early access to releases or source), or ecosystem grants.
 
 ## Back to Craft
